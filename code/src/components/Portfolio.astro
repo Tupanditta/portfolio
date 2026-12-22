@@ -1,10 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
 import '../styles/global.css';
-import { escena, objeto } from '../lib/taller.js';
+import { escena, objeto, TRAMA } from '../lib/taller.js';
 import { TEXTOS, type Idioma } from '../lib/textos';
 
 interface Props {
@@ -25,12 +24,12 @@ const proyectos = (await getCollection('proyectos'))
   );
 const cuenta = (e: string) => proyectos.filter((p) => p.estado === e).length;
 const conProyectos = ESTADOS.filter((e) => cuenta(e) > 0);
-const zonas = Object.fromEntries(conProyectos.map((e) => [e, `${t.zona} ${t.estados[e]}`]));
+const zonas = Object.fromEntries(
+  ESTADOS.map((e) => [e, { texto: `${t.estados[e]}: ${cuenta(e)}`, enlace: cuenta(e) ? `${t.zona} ${t.estados[e]}` : undefined }]),
+);
 
 const mes = (m: string) =>
   new Intl.DateTimeFormat(idioma, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01T00:00:00Z`));
-const fechas = (p: { inicio?: string; fin?: string }) =>
-  p.inicio && p.fin ? `${mes(p.inicio)} – ${mes(p.fin)}` : p.inicio ? `${t.desde} ${mes(p.inicio)}` : p.fin ? mes(p.fin) : '';
 ---
 
 <!doctype html>
@@ -52,102 +51,149 @@ const fechas = (p: { inicio?: string; fin?: string }) =>
     </script>
   </head>
   <body>
-    <header class="ancho barra">
-      <a class="alias" href={idioma === 'es' ? raiz : `${raiz}en/`}>Tupanditta</a>
-      <div class="controles">
-        <a href={idioma === 'es' ? `${raiz}en/` : raiz} hreflang={idioma === 'es' ? 'en' : 'es'} lang={idioma === 'es' ? 'en' : 'es'}>{t.otroIdioma}</a>
-        <button type="button" id="tema" data-encender={t.encender} data-apagar={t.apagar}>{t.encender}</button>
-      </div>
-    </header>
+    <Fragment set:html={TRAMA} />
+    <div class="hoja">
+      <header class="barra">
+        <a class="alias" href={idioma === 'es' ? raiz : `${raiz}en/`}>Tupanditta</a>
+        <nav>
+          <a href="#proyectos">{t.proyectos}</a>
+          <a href="#trabajo">{t.trabajo}</a>
+          <a href={idioma === 'es' ? `${raiz}en/` : raiz} hreflang={idioma === 'es' ? 'en' : 'es'} lang={idioma === 'es' ? 'en' : 'es'}>{t.otroIdioma}</a>
+          <button type="button" id="tema" data-encender={t.encender} data-apagar={t.apagar}>{t.encender}</button>
+        </nav>
+      </header>
 
-    <main>
-      <section class="ancho portada">
-        <div>
-          <h1>{t.titulo}</h1>
-          <p class="nombre">Ander Lifeng Sola</p>
-          <p class="frase">{t.frase}</p>
-          <a class="ir" href="#proyectos">{t.ver}</a>
-        </div>
-        <div set:html={escena(proyectos, zonas)} />
-      </section>
-
-      <section class="ancho proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
-        <h2 id="titulo-proyectos">{t.proyectos}</h2>
-        <div class="filtros" role="group" aria-label={t.filtrar}>
-          <button type="button" data-filtro="todos" aria-pressed="true">{t.todos}<span>{proyectos.length}</span></button>
-          {conProyectos.map((e) => (
-            <button type="button" data-filtro={e} aria-pressed="false">{t.estados[e]}<span>{cuenta(e)}</span></button>
-          ))}
-        </div>
-        <ul class="rejilla">
-          {proyectos.map((p) => (
-            <li data-de={p.estado}>
-              <article class="tarjeta" data-estado={p.estado}>
-                <Fragment set:html={objeto(p.objeto, p.estado)} />
-                <span class="estado">{t.estados[p.estado]}</span>
-                <h3><button type="button" aria-haspopup="dialog" data-abre={`detalle-${p.id}`}>{p.nombre}</button></h3>
-                <p class="frase">{p.texto.frase}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
-
-    {proyectos.map((p) => (
-      <dialog id={`detalle-${p.id}`} aria-labelledby={`nombre-${p.id}`} data-estado={p.estado}>
-        <button type="button" class="cerrar" aria-label={t.cerrar}>×</button>
-        <div class="panel">
-          <header>
-            <Fragment set:html={objeto(p.objeto, p.estado)} />
-            <div>
-              <span class="estado">{t.estados[p.estado]}</span>
-              <h2 id={`nombre-${p.id}`}>{p.nombre}</h2>
-              {fechas(p) && <p class="fechas">{fechas(p)}</p>}
-              {p.enlace && <a class="visitar" href={p.enlace}>{t.visitar}</a>}
+      <main>
+        <section class="portada">
+          <div class="plano" set:html={escena(proyectos, zonas)} />
+          <div class="cajetin">
+            <div class="titulo">
+              <svg class="sello" viewBox="0 0 48 48" aria-hidden="true">
+                <path class="n" d="M5 6h12v11H5zM31 6h12v11H31z" /><path class="b" d="M8 11h32v31H8z" />
+                <path class="n" d="M13 21h8v9h-8zM27 21h8v9h-8zM21 33h6v4h-6z" /><path class="r" d="M15 26h4M29 26h4" />
+              </svg>
+              <h1>{t.titulo}</h1>
             </div>
-          </header>
-          <h3>{t.base}</h3>
-          <p>{p.texto.base}</p>
-          <h3>{t.idea}</h3>
-          <p>{p.texto.idea}</p>
-          <h3>{t.destacados}</h3>
-          <ul>{p.texto.destacados.map((d) => <li>{d}</li>)}</ul>
-          {p.texto.motivo_parada && <><h3>{t.motivo}</h3><p>{p.texto.motivo_parada}</p></>}
-          {p.texto.hecho && <><h3>{t.hecho}</h3><p>{p.texto.hecho}</p></>}
-          {p.texto.falta && <><h3>{t.falta}</h3><p>{p.texto.falta}</p></>}
-          {p.tecnologias.length > 0 && <><h3>{t.tecnologias}</h3><p>{p.tecnologias.join(', ')}</p></>}
-        </div>
-      </dialog>
-    ))}
+            <dl>
+              <div><dt>{t.autor}</dt><dd>Ander Lifeng Sola</dd></div>
+              <div><dt>{t.alias}</dt><dd>Tupanditta</dd></div>
+              <div class="todo"><dt>{t.estudios}</dt><dd>{t.curso}</dd></div>
+            </dl>
+            <p>{t.frase}</p>
+            <a class="ir" href="#proyectos">{t.ver}</a>
+          </div>
+        </section>
 
-    <footer class="ancho pie">
-      <span>Ander Lifeng Sola</span>
-      <a href="https://github.com/Tupanditta">GitHub</a>
-    </footer>
+        <section class="proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
+          <div class="cabecera">
+            <h2 id="titulo-proyectos">{t.proyectos}</h2>
+            <div class="filtros" role="group" aria-label={t.filtrar}>
+              <button type="button" data-filtro="todos" aria-pressed="true">{t.todos}<span>{proyectos.length}</span></button>
+              {conProyectos.map((e) => (
+                <button type="button" data-filtro={e} aria-pressed="false">{t.estados[e]}<span>{cuenta(e)}</span></button>
+              ))}
+            </div>
+          </div>
+          <ul class="lista">
+            {proyectos.map((p) => (
+              <li data-de={p.estado} id={`proyecto-${p.id}`}>
+                <article class="ficha">
+                  <Fragment set:html={objeto(p)} />
+                  <div class="resumen">
+                    <h3>{p.nombre}</h3>
+                    <p>{p.texto.frase}</p>
+                    {p.enlace && <a class="ir" href={p.enlace}>{t.visitar}</a>}
+                  </div>
+                  <dl class="datos">
+                    <div><dt>{t.estado}</dt><dd class="estado">{t.estados[p.estado]}</dd></div>
+                    {p.inicio && <div><dt>{t.inicio}</dt><dd>{mes(p.inicio)}</dd></div>}
+                    {p.fin && <div><dt>{t.fin}</dt><dd>{mes(p.fin)}</dd></div>}
+                    {p.tecnologias.length > 0 && <div><dt>{t.tecnologias}</dt><dd>{p.tecnologias.join(', ')}</dd></div>}
+                  </dl>
+                  <details>
+                    <summary><span class="abrir">{t.abrir}</span><span class="ocultar">{t.ocultar}</span><span class="solo-lector">{p.nombre}</span></summary>
+                    <div class="detalle">
+                      <div>
+                        <h4>{t.base}</h4>
+                        <p>{p.texto.base}</p>
+                        <h4>{t.idea}</h4>
+                        <p>{p.texto.idea}</p>
+                      </div>
+                      <div>
+                        <h4>{t.destacados}</h4>
+                        <ul>{p.texto.destacados.map((d) => <li>{d}</li>)}</ul>
+                        {p.texto.motivo_parada && <><h4>{t.motivo}</h4><p>{p.texto.motivo_parada}</p></>}
+                        {p.texto.hecho && <><h4>{t.hecho}</h4><p>{p.texto.hecho}</p></>}
+                        {p.texto.falta && <><h4>{t.falta}</h4><p>{p.texto.falta}</p></>}
+                      </div>
+                    </div>
+                  </details>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="trabajo" id="trabajo" aria-labelledby="titulo-trabajo">
+          <div class="lema">
+            <h2 id="titulo-trabajo">{t.lema}</h2>
+            <div>{t.parrafos.map((p) => <p>{p}</p>)}</div>
+          </div>
+          <div class="proceso">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H50V50H75V0" /></svg>
+            <ol>
+              {t.pasos.map((p, i) => (
+                <li class:list={{ ia: i === 2 }}>
+                  <span class="quien">{p.quien}</span>
+                  <h3>{p.titulo}</h3>
+                  <p>{p.texto}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <h3 class="subtitulo">{t.estructura}</h3>
+          <div class="estructura">
+            <div class="carpeta">
+              <h4>especificacion/</h4>
+              <p>{t.especificacion}</p>
+              <dl>{t.documentos.map((d) => <div><dt>{d.titulo}</dt><dd>{d.texto}</dd></div>)}</dl>
+            </div>
+            <div class="carpeta codigo">
+              <h4>code/</h4>
+              <p>{t.codigo}</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="pie">
+        <span>Ander Lifeng Sola</span>
+        <a href="https://github.com/Tupanditta">GitHub</a>
+      </footer>
+    </div>
 
     <script>
       const todos = <T extends Element>(s: string) => [...document.querySelectorAll<T>(s)];
 
       // Filtros, también desde las zonas de la escena
       function filtrar(estado: string) {
-        todos('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filtro === estado)));
+        todos<HTMLElement>('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtro === estado)));
         todos<HTMLElement>('[data-de]').forEach((li) => (li.hidden = estado !== 'todos' && li.dataset.de !== estado));
       }
       todos<HTMLElement>('[data-filtro]').forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro!)));
       todos<SVGElement>('[data-zona]').forEach((z) => z.addEventListener('click', () => filtrar(z.dataset.zona!)));
 
-      // Panel de detalle
-      todos<HTMLElement>('[data-abre]').forEach((b) =>
-        b.addEventListener('click', () => (document.getElementById(b.dataset.abre!) as HTMLDialogElement).showModal()),
-      );
-      todos<HTMLDialogElement>('dialog').forEach((d) =>
-        d.addEventListener('click', (e) => {
-          if (e.target === d || (e.target as Element).closest('.cerrar')) d.close();
-        }),
-      );
+      // Un proyecto pulsado en la escena, o enlazado directamente, se abre en la lista
+      const abrir = (id: string) => {
+        const detalle = document.getElementById(id)?.querySelector('details');
+        if (!detalle) return;
+        filtrar('todos');
+        detalle.open = true;
+      };
+      todos<SVGElement>('[data-proyecto]').forEach((a) => a.addEventListener('click', () => abrir(`proyecto-${a.dataset.proyecto}`)));
+      if (location.hash.startsWith('#proyecto-')) abrir(location.hash.slice(1));
 
-      // Lámpara: modo claro y oscuro
+      // Modo claro y oscuro, también desde la lámpara
       const html = document.documentElement;
       const boton = document.getElementById('tema')!;
       const rotular = () => (boton.textContent = html.dataset.tema === 'oscuro' ? boton.dataset.apagar! : boton.dataset.encender!);
@@ -160,13 +206,13 @@ const fechas = (p: { inicio?: string; fin?: string }) =>
       boton.addEventListener('click', alternar);
       document.querySelector('[data-lampara]')?.addEventListener('click', alternar);
 
-      // Sin ratón, cada tarjeta se anima al llegar al centro de la pantalla
+      // Sin ratón, cada ficha se anima al llegar al centro de la pantalla
       if (matchMedia('(hover: none)').matches) {
         const vigia = new IntersectionObserver(
           (es) => es.forEach((e) => e.target.classList.toggle('activa', e.isIntersecting)),
           { rootMargin: '-40% 0px -40% 0px' },
         );
-        todos('.tarjeta').forEach((c) => vigia.observe(c));
+        todos('.ficha').forEach((f) => vigia.observe(f));
       }
     </script>
   </body>

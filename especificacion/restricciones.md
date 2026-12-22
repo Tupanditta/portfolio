@@ -13,7 +13,7 @@ Límites de alcance, tecnología, privacidad y despliegue que el proyecto debe r
 - **RES-06. Three.js:** la escena 3D de la fase 2 se construye con Three.js, y solo en la cabecera.
 
 ## Restricciones de datos y privacidad
-- **RES-07. Datos del propietario:** solo se publican su nombre, su alias, su frase de presentación y el enlace a su perfil de GitHub.
+- **RES-07. Datos del propietario:** solo se publican su nombre, su alias, su frase de presentación, su carrera y curso, su forma de trabajar y el enlace a su perfil de GitHub.
 
 ## Restricciones de distribución y despliegue
 - **RES-08. GitHub Pages:** la web se publica con GitHub Pages.

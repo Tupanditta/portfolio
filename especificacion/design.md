@@ -18,11 +18,22 @@ Este documento fija los lenguajes, herramientas, métodos y protocolos con los q
 ## Organización
 
 - Español en la raíz de la web e inglés en `/en/`.
-- El panel de detalle es un elemento `<dialog>`, que gestiona el foco y se cierra con Escape.
+- El resumen completo de cada proyecto se despliega en la propia lista con un elemento `<details>`.
 - La apariencia sigue la preferencia del dispositivo hasta que el visitante la cambia; su elección se recuerda en su navegador.
 - Los proyectos se ordenan por estado (Terminado, En curso, Parado, En mente) y, dentro de cada uno, del más reciente al más antiguo.
 
+## Estilo visual
+
+La web es una lámina de dibujo técnico: papel, trazo de tinta, cotas y cajetín. Solo los proyectos llevan color. El estado se ve en cómo está dibujado cada uno:
+
+| Estado | Dibujo |
+|---|---|
+| Terminado | Montado, con línea continua |
+| En curso | Despiezado; se ensambla al señalarlo |
+| Parado | Bajo una sábana, con el objeto en línea oculta |
+| En mente | Solo el contorno, en línea discontinua |
+
 ## Elementos propios
 
-- **Lámpara:** se enciende en modo oscuro.
-- **Panda:** duerme junto al proyecto parado, por el alias del propietario. Es el único elemento con animación continua: respira y ronca.
+- **Lámpara:** cambia entre modo claro y oscuro, igual que el botón del menú. El modo oscuro es la misma lámina en negativo.
+- **Panda:** duerme en el taller y firma el cajetín, por el alias del propietario. Su respiración es la única animación continua.

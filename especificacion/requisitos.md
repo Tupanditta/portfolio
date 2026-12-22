@@ -41,13 +41,13 @@ Identificadores `RF-NN` y `RNF-NN`.
 - **Estado:** Confirmado
 
 ### RF-07. Cambiar entre modo claro y oscuro
-- **Descripción:** El sistema debe permitir que el visitante encienda o apague la lámpara del taller para elegir la apariencia de la web.
+- **Descripción:** El sistema debe permitir que el visitante cambie entre modo claro y oscuro para elegir la apariencia de la web.
 - **Prioridad:** Baja
 - **Origen:** inicio.md, Concepto visual
 - **Estado:** Propuesto
 
 ### RF-08. Conocer al autor
-- **Descripción:** El sistema debe permitir que el visitante vea el nombre, el alias y la frase de presentación del propietario para saber de quién son los proyectos.
+- **Descripción:** El sistema debe permitir que el visitante vea el nombre, el alias, los estudios, la frase de presentación y la forma de trabajar del propietario para saber de quién son los proyectos.
 - **Prioridad:** Alta
 - **Origen:** propietario
 - **Estado:** Confirmado

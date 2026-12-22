@@ -35,7 +35,8 @@ Muestra también lo que está a medias, parado o solo pensado, y dice con clarid
 - Se muestran tecnologías, fechas y el motivo de parada cuando el propietario lo indica.
 - Un dato sin confirmar no se publica. Solo hay enlace si el proyecto está publicado con GitHub Pages.
 - La escena 3D del taller, con Three.js, sigue siendo un compromiso para la fase 2.
-- **Por definir:** universidad, curso e intereses que se mostrarán; motivo de parada y fecha de inicio de Jarvis.
+- Se muestran la carrera y el curso (Ingeniería Informática, segundo), sin nombrar la universidad.
+- **Por definir:** motivo de parada y fecha de inicio de Jarvis.
 
 ## Brand Commitments
 
@@ -44,6 +45,10 @@ Muestra también lo que está a medias, parado o solo pensado, y dice con clarid
 - Frase de presentación escrita por el propietario: "Soy estudiante de Ingeniería Informática y estos son mis primeros pasos".
 - El panda, como símbolo propio ligado al alias.
 - La idea del taller: los proyectos son objetos y su estado se ve en ellos.
+- Forma de trabajar del propietario: investiga, especifica y revisa; la IA implementa bajo su control.
+- Criterio propio: no busca la mejor aplicación, sino la mejor aplicación de lo descrito por el propietario. La IA ayuda a pulir su idea y no inventa nada.
+- Estructura base de todos sus proyectos: `code` y `especificacion` (requisitos, casos de uso, reglas de negocio, restricciones, design y stitch).
+- En la carrera ha aprendido la base de Python y C++; con la ingeniería del software y la IA desarrolla proyectos con otras tecnologías.
 - El propietario pide un estilo más formal que el del primer prototipo, y más personalización.
 
 ## Evidence on Hand
