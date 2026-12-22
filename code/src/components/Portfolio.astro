@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/global.css';
+import { escena, objeto } from '../lib/taller.js';
+import { TEXTOS, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = TEXTOS[idioma];
+const raiz = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const ESTADOS = ['terminado', 'en-curso', 'parado', 'en-mente'] as const;
+
+const proyectos = (await getCollection('proyectos'))
+  .map(({ id, data }) => ({ id, ...data, texto: data[idioma] }))
+  .sort(
+    (a, b) =>
+      ESTADOS.indexOf(a.estado) - ESTADOS.indexOf(b.estado) ||
+      (b.inicio ?? '').localeCompare(a.inicio ?? '') ||
+      a.nombre.localeCompare(b.nombre),
+  );
+const cuenta = (e: string) => proyectos.filter((p) => p.estado === e).length;
+const conProyectos = ESTADOS.filter((e) => cuenta(e) > 0);
+const zonas = Object.fromEntries(conProyectos.map((e) => [e, `${t.zona} ${t.estados[e]}`]));
+
+const mes = (m: string) =>
+  new Intl.DateTimeFormat(idioma, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01T00:00:00Z`));
+const fechas = (p: { inicio?: string; fin?: string }) =>
+  p.inicio && p.fin ? `${mes(p.inicio)} – ${mes(p.fin)}` : p.inicio ? `${t.desde} ${mes(p.inicio)}` : p.fin ? mes(p.fin) : '';
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${t.titulo} · Tupanditta`}</title>
+    <meta name="description" content={t.descripcion} />
+    <link rel="icon" type="image/svg+xml" href={`${raiz}favicon.svg`} />
+    <link rel="alternate" hreflang="es" href={new URL(raiz, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(`${raiz}en/`, Astro.site)} />
+    <script is:inline>
+      (() => {
+        let tema;
+        try { tema = localStorage.getItem('tema'); } catch {}
+        document.documentElement.dataset.tema = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="ancho barra">
+      <a class="alias" href={idioma === 'es' ? raiz : `${raiz}en/`}>Tupanditta</a>
+      <div class="controles">
+        <a href={idioma === 'es' ? `${raiz}en/` : raiz} hreflang={idioma === 'es' ? 'en' : 'es'} lang={idioma === 'es' ? 'en' : 'es'}>{t.otroIdioma}</a>
+        <button type="button" id="tema" data-encender={t.encender} data-apagar={t.apagar}>{t.encender}</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="ancho portada">
+        <div>
+          <h1>{t.titulo}</h1>
+          <p class="nombre">Ander Lifeng Sola</p>
+          <p class="frase">{t.frase}</p>
+          <a class="ir" href="#proyectos">{t.ver}</a>
+        </div>
+        <div set:html={escena(proyectos, zonas)} />
+      </section>
+
+      <section class="ancho proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
+        <h2 id="titulo-proyectos">{t.proyectos}</h2>
+        <div class="filtros" role="group" aria-label={t.filtrar}>
+          <button type="button" data-filtro="todos" aria-pressed="true">{t.todos}<span>{proyectos.length}</span></button>
+          {conProyectos.map((e) => (
+            <button type="button" data-filtro={e} aria-pressed="false">{t.estados[e]}<span>{cuenta(e)}</span></button>
+          ))}
+        </div>
+        <ul class="rejilla">
+          {proyectos.map((p) => (
+            <li data-de={p.estado}>
+              <article class="tarjeta" data-estado={p.estado}>
+                <Fragment set:html={objeto(p.objeto, p.estado)} />
+                <span class="estado">{t.estados[p.estado]}</span>
+                <h3><button type="button" aria-haspopup="dialog" data-abre={`detalle-${p.id}`}>{p.nombre}</button></h3>
+                <p class="frase">{p.texto.frase}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    {proyectos.map((p) => (
+      <dialog id={`detalle-${p.id}`} aria-labelledby={`nombre-${p.id}`} data-estado={p.estado}>
+        <button type="button" class="cerrar" aria-label={t.cerrar}>×</button>
+        <div class="panel">
+          <header>
+            <Fragment set:html={objeto(p.objeto, p.estado)} />
+            <div>
+              <span class="estado">{t.estados[p.estado]}</span>
+              <h2 id={`nombre-${p.id}`}>{p.nombre}</h2>
+              {fechas(p) && <p class="fechas">{fechas(p)}</p>}
+              {p.enlace && <a class="visitar" href={p.enlace}>{t.visitar}</a>}
+            </div>
+          </header>
+          <h3>{t.base}</h3>
+          <p>{p.texto.base}</p>
+          <h3>{t.idea}</h3>
+          <p>{p.texto.idea}</p>
+          <h3>{t.destacados}</h3>
+          <ul>{p.texto.destacados.map((d) => <li>{d}</li>)}</ul>
+          {p.texto.motivo_parada && <><h3>{t.motivo}</h3><p>{p.texto.motivo_parada}</p></>}
+          {p.texto.hecho && <><h3>{t.hecho}</h3><p>{p.texto.hecho}</p></>}
+          {p.texto.falta && <><h3>{t.falta}</h3><p>{p.texto.falta}</p></>}
+          {p.tecnologias.length > 0 && <><h3>{t.tecnologias}</h3><p>{p.tecnologias.join(', ')}</p></>}
+        </div>
+      </dialog>
+    ))}
+
+    <footer class="ancho pie">
+      <span>Ander Lifeng Sola</span>
+      <a href="https://github.com/Tupanditta">GitHub</a>
+    </footer>
+
+    <script>
+      const todos = <T extends Element>(s: string) => [...document.querySelectorAll<T>(s)];
+
+      // Filtros, también desde las zonas de la escena
+      function filtrar(estado: string) {
+        todos('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.filtro === estado)));
+        todos<HTMLElement>('[data-de]').forEach((li) => (li.hidden = estado !== 'todos' && li.dataset.de !== estado));
+      }
+      todos<HTMLElement>('[data-filtro]').forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro!)));
+      todos<SVGElement>('[data-zona]').forEach((z) => z.addEventListener('click', () => filtrar(z.dataset.zona!)));
+
+      // Panel de detalle
+      todos<HTMLElement>('[data-abre]').forEach((b) =>
+        b.addEventListener('click', () => (document.getElementById(b.dataset.abre!) as HTMLDialogElement).showModal()),
+      );
+      todos<HTMLDialogElement>('dialog').forEach((d) =>
+        d.addEventListener('click', (e) => {
+          if (e.target === d || (e.target as Element).closest('.cerrar')) d.close();
+        }),
+      );
+
+      // Lámpara: modo claro y oscuro
+      const html = document.documentElement;
+      const boton = document.getElementById('tema')!;
+      const rotular = () => (boton.textContent = html.dataset.tema === 'oscuro' ? boton.dataset.apagar! : boton.dataset.encender!);
+      const alternar = () => {
+        html.dataset.tema = html.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
+        try { localStorage.setItem('tema', html.dataset.tema); } catch {}
+        rotular();
+      };
+      rotular();
+      boton.addEventListener('click', alternar);
+      document.querySelector('[data-lampara]')?.addEventListener('click', alternar);
+
+      // Sin ratón, cada tarjeta se anima al llegar al centro de la pantalla
+      if (matchMedia('(hover: none)').matches) {
+        const vigia = new IntersectionObserver(
+          (es) => es.forEach((e) => e.target.classList.toggle('activa', e.isIntersecting)),
+          { rootMargin: '-40% 0px -40% 0px' },
+        );
+        todos('.tarjeta').forEach((c) => vigia.observe(c));
+      }
+    </script>
+  </body>
+</html>

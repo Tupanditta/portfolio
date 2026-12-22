@@ -1,6 +1,12 @@
 inicio.md
 ideas.md
+perfil.md
+
+# Dependencias y web generada
+node_modules/
+dist/
 
 # Archivos y carpetas que empiezan por punto
 .*
 !.gitignore
+!.github/
