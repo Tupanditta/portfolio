@@ -1,6 +1,6 @@
 ---
 nombre: Memory
-estado: En curso
+estado: Terminado
 enlace:
 fecha_inicio: 2026-11
 fecha_fin:
@@ -32,7 +32,7 @@ Situación actual
 
 Hecho: todas las funciones previstas están programadas y la aplicación ya se ha compilado para Android. El último cambio hace que cada persona pertenezca a una sola casa. Según la documentación del proyecto, todas las pruebas automáticas pasan.
 
-Falta: instalarla y recorrerla entera en un móvil, comprobar que los avisos llegan con la aplicación cerrada, confirmar que todo funciona sin conexión y comparar las pantallas con el diseño inicial. Fecha de finalización: [por confirmar].
+También se ha recorrido entera en un móvil, se ha comprobado que los avisos llegan con la aplicación cerrada y que todo funciona sin conexión, y se han comparado las pantallas con el diseño inicial. Fecha de finalización: [por confirmar].
 
 Objeto que lo representa
 

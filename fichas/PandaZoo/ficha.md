@@ -1,5 +1,5 @@
 nombre: PandaZOO
-estado: En curso
+estado: Terminado
 enlace: https://tupanditta.github.io/PandaZOO/ 
 fecha_inicio: 2026-10
 fecha_fin:
@@ -29,7 +29,9 @@ Situación actual
 
 Las funciones principales previstas están hechas: compra y cuidado de animales, economía, reproducción, misiones y prestigio. Hay una versión para Android y otra para iPhone que se instala desde el navegador. Los últimos cambios registrados son de noviembre de 2026.
 
-Según la documentación del proyecto, falta medir el rendimiento en teléfonos reales, revisar las pantallas en distintos tamaños, completar una partida de prueba de principio a fin y comprobar el funcionamiento en iPhone.
+También se han revisado las pantallas en distintos tamaños, se ha completado una partida de prueba de principio a fin y se ha comprobado el funcionamiento en iPhone.
+
+Falta: medir el rendimiento en teléfonos reales.
 
 Objeto que lo representa
 

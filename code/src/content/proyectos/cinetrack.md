@@ -1,6 +1,6 @@
 ---
 nombre: CineTrack
-estado: en-curso
+estado: terminado
 objeto: claqueta
 inicio: "2026-11"
 tecnologias: [Kotlin, Jetpack Compose, Material 3, Room (SQLite), Robolectric]
@@ -14,8 +14,8 @@ es:
     - "Tres tipos de lista: normal, por prioridad y ranking, que se puede reordenar."
     - "Búsqueda que combina varios filtros y no distingue tildes ni mayúsculas."
     - "Copia de seguridad en un archivo. Al importarla no se borran ni sustituyen los datos existentes."
-  hecho: "Las funciones principales previstas están programadas: fichas, biblioteca, listas, búsqueda y copia de seguridad. El proyecto incluye pruebas automáticas."
-  falta: "Probarla en móviles reales con distintas versiones de Android, y comprobar la fluidez con 1000 títulos, el uso con lector de pantalla y la conservación de los datos tras reiniciar."
+  hecho: "Las funciones principales previstas están programadas: fichas, biblioteca, listas, búsqueda y copia de seguridad. El proyecto incluye pruebas automáticas. También se ha probado en móviles reales con distintas versiones de Android, con lector de pantalla y comprobando que los datos se conservan tras reiniciar."
+  falta: "Comprobar la fluidez con 1000 títulos."
 en:
   frase: "Android app for keeping a personal record of films and series, with no internet needed."
   base: "It comes from the need to keep in one place what a person has watched, is watching and wants to watch, along with their ratings and opinions. Everything is stored on the phone itself."
@@ -26,6 +26,6 @@ en:
     - "Three kinds of list: standard, by priority and ranking, which can be reordered."
     - "Search that combines several filters and ignores accents and capitals."
     - "Backup to a file. Importing it never deletes or replaces existing data."
-  hecho: "The main planned features are programmed: cards, library, lists, search and backup. The project includes automated tests."
-  falta: "Testing it on real phones with different Android versions, and checking how smoothly it runs with 1,000 titles, how it works with a screen reader and that data survives a restart."
+  hecho: "The main planned features are programmed: cards, library, lists, search and backup. The project includes automated tests. It has also been tested on real phones with different Android versions, with a screen reader, and to check that data survives a restart."
+  falta: "Checking how smoothly it runs with 1,000 titles."
 ---

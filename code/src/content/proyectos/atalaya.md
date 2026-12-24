@@ -1,9 +1,10 @@
 ---
 nombre: Atalaya
-estado: en-curso
+estado: parado
 objeto: atalaya
 inicio: "2026-11"
 tecnologias: [Python, Panda3D, GLSL, NumPy, pytest]
+# Para mostrar por qué está parado, añade motivo_parada: "..." dentro de "es" y de "en".
 es:
   frase: "Juego espacial en primera persona: defiendes una estación desde un puesto fijo, con energía limitada."
   base: "Parte de una idea de diseño: un juego de disparos en el que el reto no sea moverse, sino vigilar, decidir hacia dónde mirar y administrar la energía. También busca que un escenario estático cobre vida con el sonido, los efectos y los cambios de fondo."

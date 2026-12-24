@@ -1,6 +1,6 @@
 ---
 nombre: Memory
-estado: en-curso
+estado: terminado
 objeto: agenda
 inicio: "2026-11"
 tecnologias: [TypeScript, React, Vite, Tailwind CSS, Capacitor, Android]
@@ -14,8 +14,7 @@ es:
     - "Búsqueda por cualquier dato, sin importar mayúsculas ni acentos."
     - "Calendario de cumpleaños y aniversarios, con avisos a la hora que se elija."
     - "Copia de seguridad en un archivo; al recuperarla se añade lo que falta sin tocar lo que ya existe."
-  hecho: "Todas las funciones previstas están programadas y la aplicación ya se ha compilado para Android."
-  falta: "Probarla entera en un móvil real, comprobar que los avisos llegan con la aplicación cerrada, confirmar que funciona sin conexión y comparar las pantallas con el diseño inicial."
+  hecho: "Todas las funciones previstas están programadas. La aplicación se ha compilado para Android y se ha probado entera en un móvil real: los avisos llegan con la aplicación cerrada y funciona sin conexión. Las pantallas se han comparado con el diseño inicial."
 en:
   frase: "Android app that keeps track of where the people you know live and reminds you of birthdays and anniversaries."
   base: "Some everyday details are hard to remember: a friend's door number, or a relative's birthday. The project comes from the need to keep them in one place and check them before a visit or a special date."
@@ -26,6 +25,5 @@ en:
     - "Search by any detail, ignoring capitals and accents."
     - "Birthday and anniversary calendar, with reminders at the time you choose."
     - "Backup to a file; restoring it adds what is missing without touching what is already there."
-  hecho: "All the planned features are programmed and the app has been built for Android."
-  falta: "Testing it end to end on a real phone, checking that reminders arrive with the app closed, confirming it works offline and comparing the screens with the original design."
+  hecho: "All the planned features are programmed. The app has been built for Android and tested end to end on a real phone: reminders arrive with the app closed and it works offline. The screens have been compared with the original design."
 ---
