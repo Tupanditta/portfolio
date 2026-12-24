@@ -158,6 +158,17 @@ function platos(x, y, z) {
   return parte(0, pila) + parte(1, plato(z + 1.04, CIAN) + disco(...c, z + 1.3, 0.45, 0, CIAN));
 }
 
+function portatil(x, y, z) {
+  const T = 'var(--tinta-obra)', B = 'var(--blanco-obra)', Y = y + 0.1, t = z + 0.16, F = y + 1.5;
+  const tapa = (a, b, c, d, color) => cara([[x + a, y + c, t], [x + b, y + c, t], [x + b, y + d, t], [x + a, y + d, t]], color, 85);
+  const renglon = (a, b, h, c) => cara([[x + a, Y, z + h], [x + b, Y, z + h], [x + b, Y, z + h + 0.09], [x + a, Y, z + h + 0.09]], c, 85, 'stroke="none"');
+  const luz = (a, c) => cara([[x + a, F, z + 0.04], [x + a + 0.16, F, z + 0.04], [x + a + 0.16, F, z + 0.12], [x + a, F, z + 0.12]], c, 95);
+  const base = caja(x, y, z, 2.1, 1.5, 0.16, GRIS) + tapa(0.15, 1.95, 0.3, 0.9, T) + tapa(0.75, 1.35, 1.02, 1.36, B) + luz(1.4, VERDE) + luz(1.64, VERDE) + luz(1.88, OCRE);
+  const pantalla = caja(x, y, t, 2.1, 0.1, 1.35, GRIS) + cara([[x + 0.1, Y, t + 0.1], [x + 2, Y, t + 0.1], [x + 2, Y, t + 1.25], [x + 0.1, Y, t + 1.25]], T) +
+    renglon(0.25, 0.4, 1.2, VERDE) + renglon(0.5, 1.3, 1.2, B) + renglon(0.5, 1.7, 0.98, CIAN) + renglon(0.5, 1.1, 0.76, CIAN) + renglon(0.25, 0.4, 0.5, VERDE) + renglon(0.5, 0.65, 0.5, B);
+  return parte(0, base) + parte(1, pantalla);
+}
+
 // alto: hasta dónde llega el objeto; pasos: separación de su última pieza.
 const OBJETOS = {
   agenda: { dibuja: agenda, alto: 0.6, pasos: 2 },
@@ -171,6 +182,7 @@ const OBJETOS = {
   radio: { dibuja: radio, alto: 2.1, pasos: 1 },
   archivador: { dibuja: archivador, alto: 1.9, pasos: 1 },
   platos: { dibuja: platos, alto: 1.3, pasos: 1 },
+  portatil: { dibuja: portatil, alto: 1.5, pasos: 1 },
 };
 export const NOMBRES_OBJETOS = Object.keys(OBJETOS);
 const SEP = 13; // Igual que --sep en global.css
@@ -224,8 +236,9 @@ export const TRAMA =
 /**
  * Escena completa.
  * zonas: { estado: { texto, enlace? } }; el enlace solo existe si hay proyectos en ese estado.
+ * homelab: rótulo del servidor, que lleva a su propia sección.
  */
-export function escena(proyectos, zonas) {
+export function escena(proyectos, zonas, homelab) {
   const de = (e) => proyectos.filter((p) => p.estado === e);
   const zona = (estado, s) =>
     zonas[estado].enlace
@@ -308,5 +321,10 @@ export function escena(proyectos, zonas) {
 
   s += cara([[5.6, 7.1, 0], [11, 7.1, 0], [11, 10, 0], [5.6, 10, 0]]) + cara([[5.8, 7.3, 0], [10.8, 7.3, 0], [10.8, 9.8, 0], [5.8, 9.8, 0]], AZUL, 16);
   s += panda(6.9, 7.8, 0);
+
+  // Homelab: en el suelo y fuera de las zonas, porque no tiene estado
+  const [hx, hy] = P(13.9, 8.7, 0.08);
+  s += `<a href="#homelab" class="rotulado" aria-label="${homelab}"><g class="llamada"><path d="M${hx} ${hy}V386h8"/><circle cx="${hx}" cy="${hy}" r="2.4"/><text x="${hx + 13}" y="392">${homelab}</text></g>` +
+    `${pieza({ objeto: 'portatil', estado: 'terminado' }, 11.8, 8, 0)}</a>`;
   return `<svg class="escena lamina" viewBox="-300 -262 762 664" role="group">${s}</svg>`;
 }

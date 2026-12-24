@@ -54,6 +54,9 @@ dd { font-weight: 700; line-height: 1.4; }
 .ir { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0 1.3rem; background: var(--accion); color: var(--sobre-accion); font-weight: 700; text-decoration: none; }
 .ir:hover { background: var(--tinta); color: var(--hoja); }
 .cajetin .ir { display: flex; min-height: 3.5rem; font-size: 1.125rem; }
+.cajetin .github { gap: .8rem; min-height: 4rem; background: var(--tinta); color: var(--hoja); font-size: 1.25rem; }
+.cajetin .github:hover { background: var(--accion); color: var(--sobre-accion); }
+.github svg { width: 1.8rem; fill: currentColor; }
 
 /* Dibujo: trazo de tinta, papel opaco y aguada solo en los proyectos. */
 .lamina { overflow: visible; stroke: var(--tinta); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
@@ -81,7 +84,7 @@ dd { font-weight: 700; line-height: 1.4; }
 
 .proyectos { border-top: 2px solid var(--tinta); }
 .cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; padding: 4.5rem clamp(1rem, 3vw, 2.5rem) 1.8rem; }
-.cabecera h2, .lema h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+.cabecera h2, .lema h2, .entrada h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
 .filtros { display: flex; flex-wrap: wrap; border: 1px solid var(--tinta); }
 .filtros button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; background: none; }
 .filtros button + button { border-left: 1px solid var(--tinta); }
@@ -115,6 +118,31 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 .detalle p, .detalle li { max-width: 65ch; }
 .detalle ul { margin: 0; padding-left: 1.1rem; }
 .detalle li + li { margin-top: .3rem; }
+
+/* Homelab: lo hecho y lo de ahora en línea continua; lo que viene, en discontinua, como en el taller. */
+.homelab { border-top: 2px solid var(--tinta); }
+.entrada { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; gap: 2rem 4rem; align-items: center; padding: 4.5rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+.entrada p { max-width: 65ch; margin-top: 1rem; }
+.entrada .frase { max-width: 34ch; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
+.entrada .lamina { width: 100%; height: 21rem; }
+.avance { display: grid; grid-template-columns: 2fr 1.1fr 1.1fr; gap: 1.2rem; padding: 0 clamp(1rem, 3vw, 2.5rem); }
+.avance > div { padding: 1.3rem 1.5rem 1.6rem; border: 2px solid var(--tinta); }
+.avance .ahora { background: var(--tinta); color: var(--hoja); }
+.avance .despues { border-style: dashed; }
+.homelab h3 { font-size: 1.6rem; }
+.avance ul { display: grid; gap: 1rem 2rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.avance .funciona ul { grid-template-columns: 1fr 1fr; }
+.avance .despues ul { gap: .6rem; }
+.avance .despues strong { font-weight: 400; }
+.avance li { line-height: 1.5; }
+.avance li span { display: block; }
+.aprendizaje { padding: 3.5rem clamp(1rem, 3vw, 2.5rem); }
+.temas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 2rem; margin-top: 1rem; }
+.temas div { padding: .75rem 0; border-top: 1px solid var(--tinta); }
+.temas dt { font-size: 1.0625rem; font-weight: 700; line-height: 1.5; color: inherit; }
+.temas dd { font-weight: 400; line-height: 1.5; }
+.registro { display: flex; flex-wrap: wrap; border-top: 1px solid var(--tinta); padding: 0 clamp(1rem, 3vw, 2.5rem); }
+.registro div { padding: .9rem 2.5rem 1rem 0; }
 
 .trabajo { padding: 5.5rem clamp(1rem, 3vw, 2.5rem) 5rem; background: var(--campo); color: var(--sobre-campo); scroll-margin-top: 0; }
 .lema { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; align-items: start; }
@@ -169,6 +197,10 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
   .escena { height: auto; min-height: 0; max-height: 44rem; }
   .cajetin { border-width: 2px 0 0; }
   .estructura { grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  .entrada { grid-template-columns: minmax(0, 1fr) 15rem; }
+  .entrada .lamina { height: 15rem; }
+  .avance, .temas { grid-template-columns: 1fr 1fr; }
+  .avance .funciona { grid-column: 1 / -1; }
   .carpeta dl { grid-template-columns: 1fr 1fr; }
   .codigo::before { right: auto; left: 2.2rem; top: -3.5rem; width: 0; height: 3.5rem; border: 0; border-left: 2px solid; }
   .codigo::after { right: auto; left: calc(2.2rem - .35rem + 1px); top: -1.1rem; transform: rotate(135deg); }
@@ -192,7 +224,10 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
   .resumen { padding: 1rem 1rem 1.4rem; }
   .datos div { padding: .6rem 1rem; }
   summary { padding-inline: 1rem; }
-  .detalle, .lema { grid-template-columns: minmax(0, 1fr); }
+  .detalle, .lema, .entrada, .avance, .avance .funciona ul { grid-template-columns: minmax(0, 1fr); }
+  .entrada { padding-top: 3rem; }
+  .avance > div { padding-inline: 1rem; }
+  .temas { grid-template-columns: minmax(0, 1fr); }
   .detalle { padding: 0 1rem 2rem; }
   .trabajo { padding-block: 3.5rem; }
   .carpeta dl { grid-template-columns: minmax(0, 1fr); }
