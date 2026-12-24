@@ -1,10 +1,11 @@
 ---
 # Contenido de la sección «Mi homelab». Cuando algo avance, muévelo entre "funciona", "ahora" y "despues",
 # en español y en inglés, y cambia "actualizado".
-# Es un servidor en marcha: no escribas direcciones, nombres de red, usuarios ni fallos sin resolver.
+# Es un servidor en marcha: no escribas direcciones, nombres de red, usuarios, fallos sin resolver,
+# protecciones que falten ni el producto que da acceso desde fuera.
 inicio: "2026-11"
 actualizado: "2026-12"
-tecnologias: [Ubuntu Server, Docker, Bash, systemd, Tailscale, Git]
+tecnologias: [Ubuntu Server, Docker, Bash, systemd, VPN, Git]
 es:
   titulo: "Mi homelab"
   frase: "Un portátil antiguo convertido en servidor, donde aprendo lo que hay debajo de las aplicaciones."
@@ -13,16 +14,15 @@ es:
     - "Empecé con un portátil de 4 GB de memoria. Borré Windows, instalé Ubuntu Server y desde entonces lo manejo a distancia, escribiendo comandos. Con tan pocos recursos, tengo que medir antes de añadir algo y decidir qué merece la pena."
   funciona:
     - { titulo: "Acceso desde cualquier sitio", texto: "Entro por una red privada cifrada, sin abrir puertos en el router." }
-    - { titulo: "Panel de servicios", texto: "Una página para ver y gestionar los nueve contenedores en marcha." }
+    - { titulo: "Panel de servicios", texto: "Una página para ver y gestionar los servicios en marcha." }
     - { titulo: "Vigilancia y avisos", texto: "El móvil me avisa si algo cae, se calienta o deja de responder." }
-    - { titulo: "Laboratorio de C", texto: "Programo en C desde el navegador, aislado del resto del servidor." }
+    - { titulo: "Laboratorio de C", texto: "Un entorno para practicar C, aislado del resto del servidor." }
     - { titulo: "Copias cifradas", texto: "Se guardan también en otro ordenador, y he comprobado que se pueden restaurar." }
     - { titulo: "Configuración en Git", texto: "Con una guía para reconstruir el servidor en otra máquina." }
   ahora:
     - { titulo: "Laboratorio Wi-Fi CSI", texto: "Un sistema propio para detectar movimiento en casa a partir de los cambios en la señal Wi-Fi, sin cámaras ni micrófonos. El programa ya funciona en el servidor con sensores simulados. Faltan los reales." }
   despues:
     - { titulo: "Carpetas compartidas para toda la casa" }
-    - { titulo: "Copias de seguridad automáticas" }
     - { titulo: "DNS propio, con bloqueo de anuncios" }
     - { titulo: "Una dirección con HTTPS para cada servicio" }
     - { titulo: "Gestor de contraseñas propio" }
@@ -42,16 +42,15 @@ en:
     - "I started with a laptop with 4 GB of memory. I wiped Windows, installed Ubuntu Server and have run it remotely by typing commands ever since. With so few resources, I have to measure before adding anything and decide what is worth it."
   funciona:
     - { titulo: "Access from anywhere", texto: "I connect over an encrypted private network, without opening ports on the router." }
-    - { titulo: "Service dashboard", texto: "One page to see and manage the nine containers that are running." }
+    - { titulo: "Service dashboard", texto: "One page to see and manage the services that are running." }
     - { titulo: "Monitoring and alerts", texto: "My phone tells me if something goes down, gets hot or stops responding." }
-    - { titulo: "C lab", texto: "I program in C from the browser, isolated from the rest of the server." }
+    - { titulo: "C lab", texto: "An environment for practising C, isolated from the rest of the server." }
     - { titulo: "Encrypted backups", texto: "They are also kept on another computer, and I have checked that they can be restored." }
     - { titulo: "Configuration in Git", texto: "With a guide to rebuild the server on another machine." }
   ahora:
     - { titulo: "Wi-Fi CSI lab", texto: "My own system for detecting movement at home from changes in the Wi-Fi signal, without cameras or microphones. The software already runs on the server with simulated sensors. The real ones are still to come." }
   despues:
     - { titulo: "Shared folders for the whole house" }
-    - { titulo: "Automatic backups" }
     - { titulo: "My own DNS, with ad blocking" }
     - { titulo: "An HTTPS address for each service" }
     - { titulo: "My own password manager" }
