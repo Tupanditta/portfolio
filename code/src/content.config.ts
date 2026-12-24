@@ -35,4 +35,21 @@ const proyectos = defineCollection({
     .refine((p) => p.estado === 'parado' || (!p.es.motivo_parada && !p.en.motivo_parada), 'Solo un proyecto parado puede tener motivo de parada'),
 });
 
-export const collections = { proyectos };
+// El homelab no es un proyecto: no tiene un estado, sino partes que avanzan.
+const apartado = z.array(z.object({ titulo: texto, texto: texto.optional() }));
+const textosHomelab = z.object({
+  titulo: texto,
+  frase: texto,
+  intro: z.array(texto).min(1),
+  funciona: apartado,
+  ahora: apartado,
+  despues: apartado,
+  aprendo: apartado,
+});
+
+const homelab = defineCollection({
+  loader: glob({ pattern: 'homelab.md', base: './src/content' }),
+  schema: z.object({ inicio: mes, actualizado: mes, tecnologias: z.array(texto), es: textosHomelab, en: textosHomelab }),
+});
+
+export const collections = { proyectos, homelab };
