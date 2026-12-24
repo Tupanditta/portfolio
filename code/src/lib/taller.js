@@ -169,6 +169,16 @@ function portatil(x, y, z) {
   return parte(0, base) + parte(1, pantalla);
 }
 
+function router(x, y, z) {
+  const T = 'var(--tinta-obra)', F = y + 1.55, t = z + 0.5;
+  const luz = (a, c) => cara([[x + a, F, z + 0.24], [x + a + 0.14, F, z + 0.24], [x + a + 0.14, F, z + 0.36], [x + a, F, z + 0.36]], c, 95);
+  const rejilla = [0.75, 0.93, 1.11, 1.29].map((b) => linea([x + 0.35, y + b, t], [x + 1.65, y + b, t])).join('');
+  const cuerpo = [0.1, 1.65].map((a) => caja(x + a, y + 1.25, z, 0.25, 0.25, 0.1, T)).join('') + caja(x, y + 0.45, z + 0.1, 2, 1.1, 0.4, AZUL) + rejilla +
+    [0.2, 0.45, 0.7].map((a) => luz(a, VERDE)).join('') + luz(0.95, OCRE);
+  const antenas = [0.12, 0.92, 1.72].map((a) => caja(x + a, y + 0.5, t, 0.16, 0.16, 0.18, T) + caja(x + a + 0.03, y + 0.53, t + 0.18, 0.1, 0.1, 1.3, T)).join('');
+  return parte(0, cuerpo) + parte(1, antenas);
+}
+
 // alto: hasta dónde llega el objeto; pasos: separación de su última pieza.
 const OBJETOS = {
   agenda: { dibuja: agenda, alto: 0.6, pasos: 2 },
@@ -183,6 +193,7 @@ const OBJETOS = {
   archivador: { dibuja: archivador, alto: 1.9, pasos: 1 },
   platos: { dibuja: platos, alto: 1.3, pasos: 1 },
   portatil: { dibuja: portatil, alto: 1.5, pasos: 1 },
+  router: { dibuja: router, alto: 2, pasos: 1 },
 };
 export const NOMBRES_OBJETOS = Object.keys(OBJETOS);
 const SEP = 13; // Igual que --sep en global.css
