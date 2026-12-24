@@ -15,23 +15,6 @@
   --pantalla: #ffffff;
   --texto: 'Atkinson Hyperlegible', Verdana, sans-serif;
 }
-/* Copia cianotipo: la misma lámina en negativo. */
-:root[data-tema='oscuro'] {
-  color-scheme: dark;
-  --hoja: #12305e;
-  --tinta: #eaf2fb;
-  --suave: #b9cbe3;
-  --linea: #eaf2fb4d;
-  --accion: #ffd277;
-  --sobre-accion: #12305e;
-  --campo: #eaf2fb;
-  --sobre-campo: #12305e;
-  --tinta-obra: #081a38;
-  --blanco-obra: #dfe9f5;
-  --cielo: #0b2247;
-  --astro: #eaf2fb;
-  --pantalla: #ffd277;
-}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-color: var(--suave) var(--hoja); }
 body { margin: 0; background: var(--hoja); color: var(--tinta); font: 1.0625rem/1.6 var(--texto); }
@@ -92,7 +75,7 @@ dd { font-weight: 700; line-height: 1.4; }
 .fantasma .rayado { fill: none !important; stroke: none; }
 .boceto .fantasma * { stroke-width: .8; stroke-dasharray: 2 1; }
 .boceto:is(:hover, :focus-visible) > polygon { fill: color-mix(in oklab, var(--accion) 18%, var(--hoja)) !important; }
-.lampara, .zona, .rotulado, .boceto { cursor: pointer; }
+.zona, .rotulado, .boceto { cursor: pointer; }
 :is(.zona, .rotulado):is(:hover, :focus-visible) text { fill: var(--accion); text-decoration: underline; }
 .zona, .rotulado, .boceto { outline-offset: 2px; }
 

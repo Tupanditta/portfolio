@@ -42,13 +42,6 @@ const mes = (m: string) =>
     <link rel="icon" type="image/svg+xml" href={`${raiz}favicon.svg`} />
     <link rel="alternate" hreflang="es" href={new URL(raiz, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(`${raiz}en/`, Astro.site)} />
-    <script is:inline>
-      (() => {
-        let tema;
-        try { tema = localStorage.getItem('tema'); } catch {}
-        document.documentElement.dataset.tema = tema || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro');
-      })();
-    </script>
   </head>
   <body>
     <Fragment set:html={TRAMA} />
@@ -59,7 +52,6 @@ const mes = (m: string) =>
           <a href="#proyectos">{t.proyectos}</a>
           <a href="#trabajo">{t.trabajo}</a>
           <a href={idioma === 'es' ? `${raiz}en/` : raiz} hreflang={idioma === 'es' ? 'en' : 'es'} lang={idioma === 'es' ? 'en' : 'es'}>{t.otroIdioma}</a>
-          <button type="button" id="tema" data-encender={t.encender} data-apagar={t.apagar}>{t.encender}</button>
         </nav>
       </header>
 
@@ -192,19 +184,6 @@ const mes = (m: string) =>
       };
       todos<SVGElement>('[data-proyecto]').forEach((a) => a.addEventListener('click', () => abrir(`proyecto-${a.dataset.proyecto}`)));
       if (location.hash.startsWith('#proyecto-')) abrir(location.hash.slice(1));
-
-      // Modo claro y oscuro, también desde la lámpara
-      const html = document.documentElement;
-      const boton = document.getElementById('tema')!;
-      const rotular = () => (boton.textContent = html.dataset.tema === 'oscuro' ? boton.dataset.apagar! : boton.dataset.encender!);
-      const alternar = () => {
-        html.dataset.tema = html.dataset.tema === 'oscuro' ? 'claro' : 'oscuro';
-        try { localStorage.setItem('tema', html.dataset.tema); } catch {}
-        rotular();
-      };
-      rotular();
-      boton.addEventListener('click', alternar);
-      document.querySelector('[data-lampara]')?.addEventListener('click', alternar);
 
       // Sin ratón, cada ficha se anima al llegar al centro de la pantalla
       if (matchMedia('(hover: none)').matches) {
