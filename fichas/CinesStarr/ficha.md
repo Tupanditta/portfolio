@@ -1,5 +1,5 @@
 nombre: CineTrack (CineSStar)
-estado: En curso
+estado: Terminado
 enlace:
 fecha_inicio: 2026-11
 fecha_fin:
@@ -29,7 +29,9 @@ Situación actual
 
 Hecho: las funciones principales previstas están programadas: fichas, biblioteca, listas, búsqueda y copia de seguridad. El proyecto incluye pruebas automáticas, que no se han ejecutado para preparar esta ficha.
 
-Falta: no hay resultados anotados de las pruebas en móviles reales. Estas cubren el funcionamiento en distintas versiones de Android, la fluidez con 1000 títulos, el uso con lector de pantalla y la conservación de los datos tras reiniciar. La versión actual es la 0.1.0.
+También se ha probado en móviles reales con distintas versiones de Android, con lector de pantalla y comprobando la conservación de los datos tras reiniciar. La versión que consta es la 0.1.0.
+
+Falta: comprobar la fluidez con 1000 títulos.
 
 Publicación en una tienda de aplicaciones: [por confirmar]
 

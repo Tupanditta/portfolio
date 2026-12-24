@@ -151,6 +151,13 @@ function archivador(x, y, z) {
   return parte(0, fondo) + parte(1, fotos) + parte(0, frente);
 }
 
+function platos(x, y, z) {
+  const c = [x + 0.95, y + 0.95];
+  const plato = (h, color) => disco(...c, h, 0.38, 0.14, color) + disco(...c, h + 0.14, 0.7, 0.12, color);
+  const pila = [AZUL, OCRE, VERDE, ROJO].map((color, i) => plato(z + i * 0.26, color)).join('');
+  return parte(0, pila) + parte(1, plato(z + 1.04, CIAN) + disco(...c, z + 1.3, 0.45, 0, CIAN));
+}
+
 // alto: hasta dónde llega el objeto; pasos: separación de su última pieza.
 const OBJETOS = {
   agenda: { dibuja: agenda, alto: 0.6, pasos: 2 },
@@ -163,13 +170,14 @@ const OBJETOS = {
   teclado: { dibuja: teclado, alto: 0.8, pasos: 1 },
   radio: { dibuja: radio, alto: 2.1, pasos: 1 },
   archivador: { dibuja: archivador, alto: 1.9, pasos: 1 },
+  platos: { dibuja: platos, alto: 1.3, pasos: 1 },
 };
 export const NOMBRES_OBJETOS = Object.keys(OBJETOS);
 const SEP = 13; // Igual que --sep en global.css
 
 // Funda translúcida: protege el proyecto parado y deja ver qué es.
-function funda(x, y, z) {
-  const q = (a, b, c) => [x + a, y + b, z + c], A = 2.6;
+function funda(x, y, z, A) {
+  const q = (a, b, c) => [x + a, y + b, z + c];
   const pliegue = (a, b) => linea(a, b, 'fina');
   return `<g class="funda">` +
     cara([q(0, 1.9, 0), q(0.5, 2, 0.12), q(1, 1.9, 0), q(1.5, 2, 0.1), q(1.9, 1.9, 0), q(1.4, 1.4, A), q(0.4, 1.4, A)]) +
@@ -187,7 +195,7 @@ function pieza({ objeto, estado }, x, y, z) {
     const eje = `<line x1="${ex}" y1="${ey}" x2="${ex}" y2="${r1(ey - o.alto * U - o.pasos * SEP - 8)}" class="eje"/>`;
     return `<g class="obra despiece">${eje}${s}</g>`;
   }
-  if (estado === 'parado') return `<g class="obra">${s}${funda(x - 0.1, y - 0.1, z)}</g>`;
+  if (estado === 'parado') return `<g class="obra">${s}${funda(x - 0.1, y - 0.1, z, Math.max(2.3, o.alto + 0.2))}</g>`;
   if (estado === 'en-mente') return `<g class="obra fantasma">${s}</g>`;
   return `<g class="obra">${s}</g>`;
 }
@@ -234,16 +242,16 @@ export function escena(proyectos, zonas) {
   const muroX = (y0, y1, z0, z1, c, extra) => cara([[0, y0, z0], [0, y1, z0], [0, y1, z1], [0, y0, z1]], c, 60, extra);
   const muroY = (x0, x1, z0, z1, c, extra) => cara([[x0, 0, z0], [x1, 0, z0], [x1, 0, z1], [x0, 0, z1]], c, 60, extra);
 
-  // Cada proyecto con su línea de referencia y su nombre, por encima del muro.
-  const rotulado = (p, x, y, z) => {
+  // Cada proyecto con su línea de referencia y su nombre, por encima del muro. e: escala del objeto.
+  const rotulado = (p, x, y, z, e = 1) => {
     const o = OBJETOS[p.objeto];
-    const [sx, sy] = P(x + 0.95, y + 0.95, z);
-    const cima = r1(sy - o.alto * U - (p.estado === 'en-curso' ? o.pasos * SEP + 8 : 4));
+    const [sx, sy] = P(x + 0.95 * e, y + 0.95 * e, z);
+    const cima = r1(sy - o.alto * U * e - (p.estado === 'en-curso' ? o.pasos * SEP + 8 : 4));
     const alto = r1(-6.8 * U + Math.abs(sx) * 0.577 - 26);
     const izq = sx < 0;
     return `<a href="#proyecto-${p.id}" class="rotulado" data-proyecto="${p.id}" aria-label="${p.nombre}">` +
       `<g class="llamada"><path d="M${sx} ${cima}V${alto}h${izq ? -8 : 8}"/><circle cx="${sx}" cy="${cima}" r="2.4"/><text x="${sx + (izq ? -13 : 13)}" y="${alto + 6}" text-anchor="${izq ? 'end' : 'start'}">${p.nombre}</text></g>` +
-      `${pieza(p, x, y, z)}</a>`;
+      (e === 1 ? pieza(p, x, y, z) : `<g transform="translate(${P(x, y, z)}) scale(${e})">${pieza(p, 0, 0, 0)}</g>`) + '</a>';
   };
 
   // Habitación
@@ -259,10 +267,11 @@ export function escena(proyectos, zonas) {
   // Tablero: en mente
   let tablero = muroX(2.2, 8.4, 2.4, 5.6) + muroX(2.4, 8.2, 2.6, 5.4);
   const ideas = de('en-mente').slice(0, 6);
-  const hojas = [4, 2.72].flatMap((z) => [6.45, 4.55, 2.65].map((y) => [y, z]));
+  // La hoja de abajo a la izquierda se usa la última: la tapan los proyectos parados.
+  const hojas = [[6.45, 4], [4.55, 4], [2.65, 4], [2.65, 2.72], [4.55, 2.72], [6.45, 2.72]];
   const hoja = ([y, z], extra) => muroX(y, y + 1.5, z, z + 1.2, null, extra);
   hojas.slice(ideas.length).forEach((h) => (tablero += hoja(h, 'class="hueco"')));
-  s += zona('en-mente', tablero + cota('en-mente', [0, 8.4, 1.8], [0, 2.2, 1.8], -1, -6, 0.75));
+  s += zona('en-mente', tablero + cota('en-mente', [0, 8.4, 1.8], [0, 2.2, 1.8], -1, -6, 0.95));
   // Cada idea, esbozada en su hoja
   ideas.forEach((p, i) => {
     const [y, z] = hojas[i], [px, py] = P(0, y + 0.75, z + 0.6);
@@ -270,13 +279,16 @@ export function escena(proyectos, zonas) {
       `<g transform="translate(${px} ${r1(py + OBJETOS[p.objeto].alto * 4.2 - 7)}) scale(.28)">${pieza(p, -0.95, -0.95, 0)}</g></a>`;
   });
 
-  // Estantería: terminados. Se llena desde la derecha para no pisar los rótulos del banco.
-  const hechos = de('terminado').slice(0, 3);
+  // Estantería: terminados. Se reparte entre los que haya, reduce los objetos si no caben y se llena
+  // hasta la derecha para no pisar los rótulos del banco. Con más de seis, muestra los más recientes.
+  const hechos = de('terminado').slice(0, 6);
+  const huecos = Math.max(3, hechos.length), ancho = 8.8 / huecos, libres = huecos - hechos.length;
+  const e = Math.min(1, r1((ancho / 2.5) * 10) / 10);
   let balda = '';
-  [11.4, 8.6, 5.8].forEach((x, i) => { if (!hechos[i]) balda += muroY(x, x + 1.6, 4.5, 6, null, 'class="hueco"'); });
-  balda += caja(5, 0, 4.1, 8.8, 1.1, 0.2);
+  for (let i = 0; i < libres; i++) balda += muroY(5.6 + i * ancho, 7.2 + i * ancho, 4.5, 6, null, 'class="hueco"');
+  balda += caja(5, 0, 4.1, 8.8, 1.4, 0.2);
   s += zona('terminado', balda + cota('terminado', [5, 0, 2.1], [13.8, 0, 2.1], 1, -6, 0.8));
-  hechos.forEach((p, i) => (s += rotulado(p, 11.3 - i * 2.8, -0.4, 4.3)));
+  hechos.forEach((p, i) => (s += rotulado(p, 5 + (libres + i + 0.5) * ancho - 0.95 * e, 0.7 - 0.95 * e, 4.3, e)));
 
   // Lámpara
   s += '<g class="lampara" data-lampara>' + caja(0.9, 1.2, 0, 1.1, 1.1, 0.15) + caja(1.38, 1.68, 0.15, 0.14, 0.14, 3.6) + caja(0.95, 1.25, 3.6, 1, 1, 0.75, 'var(--pantalla)') + '</g>';
@@ -287,11 +299,14 @@ export function escena(proyectos, zonas) {
     linea([3.5, 5.4, 0], [3.5, 6.3, 0], 'fina') + linea([13.65, 5.4, 0], [13.65, 6.3, 0], 'fina') + cota('en-curso', [3.5, 6.2, 0], [13.65, 6.2, 0], 1));
   de('en-curso').slice(0, 4).forEach((p, i) => (s += rotulado(p, 3.5 + i * 2.65, 2.85, 1.96)));
 
-  // Pedestal: parados
-  s += zona('parado', caja(1, 6.4, 0, 2.4, 2.4, 0.9) + caja(0.9, 6.3, 0.9, 2.6, 2.6, 0.15) + cota('parado', [1, 9.5, 0], [3.4, 9.5, 0], 1, 18));
-  if (de('parado')[0]) s += rotulado(de('parado')[0], 1.3, 6.65, 1.05);
+  // Pedestal: parados. Se alarga si hay varios y reduce los objetos si no caben. Con más de tres, muestra los más recientes.
+  const parados = de('parado').slice(0, 3);
+  const largo = parados.length > 1 ? 4.7 : 2.4, tramo = largo / Math.max(1, parados.length);
+  const ep = Math.min(1, r1((tramo / 2.15) * 10) / 10);
+  s += zona('parado', caja(0.6, 7.4, 0, largo, 2.4, 0.9) + caja(0.5, 7.3, 0.9, largo + 0.2, 2.6, 0.15) + cota('parado', [0.6, 10.15, 0], [0.6 + largo, 10.15, 0], 1, -17));
+  parados.forEach((p, i) => (s += rotulado(p, 0.6 + (i + 0.5) * tramo - 0.95 * ep, 8.6 - 0.95 * ep, 1.05, ep)));
 
   s += cara([[5.6, 7.1, 0], [11, 7.1, 0], [11, 10, 0], [5.6, 10, 0]]) + cara([[5.8, 7.3, 0], [10.8, 7.3, 0], [10.8, 9.8, 0], [5.8, 9.8, 0]], AZUL, 16);
   s += panda(6.9, 7.8, 0);
-  return `<svg class="escena lamina" viewBox="-288 -262 734 664" role="group">${s}</svg>`;
+  return `<svg class="escena lamina" viewBox="-300 -262 762 664" role="group">${s}</svg>`;
 }

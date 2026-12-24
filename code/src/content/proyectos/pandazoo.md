@@ -1,6 +1,6 @@
 ---
 nombre: PandaZOO
-estado: en-curso
+estado: terminado
 objeto: bambu
 enlace: "https://tupanditta.github.io/PandaZOO/"
 inicio: "2026-10"
@@ -15,8 +15,8 @@ es:
     - "Una guía de convivencia explica qué especies encajan entre sí y con cada hábitat."
     - "Hay misiones con recompensas y 100 niveles de prestigio."
     - "La partida sigue avanzando con la aplicación cerrada, hasta siete días por ausencia."
-  hecho: "Las funciones principales: compra y cuidado de animales, economía, reproducción, misiones y prestigio. Hay una versión para Android y otra para iPhone que se instala desde el navegador."
-  falta: "Medir el rendimiento en teléfonos reales, revisar las pantallas en distintos tamaños, completar una partida de prueba de principio a fin y comprobar el funcionamiento en iPhone."
+  hecho: "Las funciones principales: compra y cuidado de animales, economía, reproducción, misiones y prestigio. Hay una versión para Android y otra para iPhone que se instala desde el navegador. Se han revisado las pantallas en distintos tamaños, se ha completado una partida de prueba de principio a fin y se ha comprobado el funcionamiento en iPhone."
+  falta: "Medir el rendimiento en teléfonos reales."
 en:
   frase: "Mobile game where you run your own zoo: buy animals, look after them and help the park grow."
   base: "It starts from the idea of a management game about making decisions and sharing out resources, not about graphics. The zoo is run through cards and data, and the challenge is keeping the animals well."
@@ -27,6 +27,6 @@ en:
     - "A guide explains which species get along and which habitat suits them."
     - "There are missions with rewards and 100 prestige levels."
     - "The game keeps going while the app is closed, for up to seven days per absence."
-  hecho: "The main features: buying and caring for animals, economy, breeding, missions and prestige. There is an Android version and an iPhone version that installs from the browser."
-  falta: "Measuring performance on real phones, reviewing the screens at different sizes, completing a full test game and checking how it works on iPhone."
+  hecho: "The main features: buying and caring for animals, economy, breeding, missions and prestige. There is an Android version and an iPhone version that installs from the browser. The screens have been reviewed at different sizes, a full test game has been completed and it has been checked on iPhone."
+  falta: "Measuring performance on real phones."
 ---

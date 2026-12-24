@@ -1,5 +1,5 @@
 nombre: Atalaya (título provisional)
-estado: En curso
+estado: Parado
 enlace:
 fecha_inicio: 2026-11
 fecha_fin:
