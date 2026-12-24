@@ -291,7 +291,7 @@ export function escena(proyectos, zonas) {
   hechos.forEach((p, i) => (s += rotulado(p, 5 + (libres + i + 0.5) * ancho - 0.95 * e, 0.7 - 0.95 * e, 4.3, e)));
 
   // Lámpara
-  s += '<g class="lampara" data-lampara>' + caja(0.9, 1.2, 0, 1.1, 1.1, 0.15) + caja(1.38, 1.68, 0.15, 0.14, 0.14, 3.6) + caja(0.95, 1.25, 3.6, 1, 1, 0.75, 'var(--pantalla)') + '</g>';
+  s += caja(0.9, 1.2, 0, 1.1, 1.1, 0.15) + caja(1.38, 1.68, 0.15, 0.14, 0.14, 3.6) + caja(0.95, 1.25, 3.6, 1, 1, 0.75, 'var(--pantalla)');
 
   // Banco de trabajo: en curso
   const pata = (x, y) => caja(x, y, 0, 0.35, 0.35, 1.7);
