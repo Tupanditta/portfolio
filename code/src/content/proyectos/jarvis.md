@@ -1,7 +1,7 @@
 ---
 nombre: Jarvis
 estado: parado
-objeto: esfera
+objeto: microfono
 tecnologias: [Python, PyQt6, faster-whisper, openWakeWord, Piper, RapidFuzz]
 # Para mostrar por qué está parado, añade motivo_parada: "..." dentro de "es" y de "en".
 # Para mostrar cuándo empezó, añade aquí inicio: "AAAA-MM".

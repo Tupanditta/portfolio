@@ -25,6 +25,16 @@ function caja(x, y, z, w, d, h, c) {
   );
 }
 
+// Disco con grosor g: tumbado (plano 'z') o de pie, mirando al frente (plano 'y').
+function disco(x, y, z, r, g, c, plano = 'z') {
+  const punto = (t, k) => {
+    const a = r * Math.cos((t * Math.PI) / 180), b = r * Math.sin((t * Math.PI) / 180);
+    return plano === 'z' ? [x + a, y + b, z + k] : [x + a, y + k, z + b];
+  };
+  const arco = (de, a, k) => Array.from({ length: Math.round((a - de) / 15) + 1 }, (_, i) => punto(de + i * 15, k));
+  return cara([...arco(-45, 135, 0), ...arco(-45, 135, g).reverse()], c, 82) + cara(arco(0, 345, g), c, 45);
+}
+
 // Una pieza del despiece: k indica cuántos pasos se separa del conjunto.
 const parte = (k, s) => `<g class="parte" style="--k:${k}">${s}</g>`;
 
@@ -80,12 +90,65 @@ function atalaya(x, y, z) {
   return parte(0, base) + parte(1, fuste) + parte(2, cabina) + parte(3, tejado);
 }
 
-function esfera(x, y, z) {
-  const [cx, cy] = P(x + 0.9, y + 0.9, z + 1.3);
-  const aro = (barrido) => `<path d="M${cx - 38} ${cy}a38 12 0 0 ${barrido} 76 0" transform="rotate(-18 ${cx} ${cy})" class="aro"/>`;
-  const elipse = (rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" style="fill:none"/>`;
-  return parte(0, caja(x + 0.35, y + 0.35, z, 1.1, 1.1, 0.35, GRIS)) +
-    parte(1, aro(1) + `<circle cx="${cx}" cy="${cy}" r="26" style="fill:${aguada(CIAN, 55)}"/>` + elipse(26, 9) + elipse(9, 26) + aro(0));
+function microfono(x, y, z) {
+  const [cx, cy] = P(x + 0.9, y + 0.9, z);
+  const T = 'var(--tinta-obra)', gris = aguada(GRIS, 45), azul = aguada(CIAN, 60);
+  const R = 19, bajo = cy - 22, alto = cy - 50;
+  const trazo = (d, fill, extra = '') => `<path d="${d}" style="fill:${fill}" ${extra}/>`;
+  const arco = (h) => trazo(`M${cx - R} ${r1(h)}a${R} 11 0 0 0 ${2 * R} 0`, 'none');
+  const pie = trazo(`M${cx - 30} ${cy - 6}v6a30 17 0 0 0 60 0v-6z`, aguada(GRIS, 80)) + `<ellipse cx="${cx}" cy="${cy - 6}" rx="30" ry="17" style="fill:${gris}"/>`;
+  const soporte = trazo(`M${cx - 3} ${cy - 6}v-14h6v14a3 1.7 0 0 1 -6 0z`, T) + trazo(`M${cx - 25} ${alto + 12}v14a25 16 0 0 0 50 0v-14`, 'none', 'class="gruesa"');
+  const capsula = trazo(`M${cx - R} ${alto}a${R} 18 0 0 1 ${2 * R} 0V${bajo}a${R} 11 0 0 1 ${-2 * R} 0z`, azul) +
+    trazo(`M${cx} ${alto - 18}a${R} 18 0 0 1 ${R} 18V${bajo}a${R} 11 0 0 1 ${-R} 11z`, 'url(#rayado)', 'class="rayado"') +
+    [-3, 4, 24].map((d) => arco(alto + d)).join('') +
+    trazo(`M${cx - R} ${alto + 11}a${R} 11 0 0 0 ${2 * R} 0v8a${R} 11 0 0 1 ${-2 * R} 0z`, T);
+  return parte(0, pie + soporte) + parte(1, capsula);
+}
+
+function pegatina(x, y, z) {
+  const Y = y + 1.1, cx = x + 0.95, cz = z + 1.22, B = 'var(--blanco-obra)', T = 'var(--tinta-obra)';
+  const frente = (a, b, h, k, c) => cara([[cx + a, Y, cz + h], [cx + b, Y, cz + h], [cx + b, Y, cz + k], [cx + a, Y, cz + k]], c);
+  const onda = (r) => {
+    const pts = [-45, -22, 0, 22, 45].map((t) => [cx + 0.1 + r * Math.cos((t * Math.PI) / 180), Y, cz + r * Math.sin((t * Math.PI) / 180)]);
+    return `<polyline points="${puntos(pts)}" style="fill:none" class="gruesa"/>`;
+  };
+  return parte(0, caja(x + 0.4, y + 0.6, z, 1.1, 0.8, 0.3, GRIS)) +
+    parte(1, disco(cx, y + 0.95, cz, 0.95, 0.15, CIAN, 'y') + frente(-0.55, 0.05, -0.55, 0.55, T) + frente(-0.47, -0.03, -0.38, 0.42, B) + onda(0.25) + onda(0.45) + onda(0.65));
+}
+
+function grabadora(x, y, z) {
+  const T = 'var(--tinta-obra)', t = z + 0.45;
+  const interruptor = caja(x + 1.05, y + 0.45, t, 0.5, 1, 0.08, T) + caja(x + 1.12, y + 0.52, t + 0.08, 0.36, 0.42, 0.2, ROJO);
+  const micro = disco(x + 0.6, y + 0.6, t, 0.07, 0.75, T) + disco(x + 0.6, y + 0.6, t + 0.75, 0.32, 0.4, GRIS) + disco(x + 0.6, y + 0.6, t + 1.15, 0.32, 0.4, CIAN);
+  return parte(0, caja(x + 0.1, y + 0.1, z, 1.6, 1.6, 0.45, GRIS)) + parte(1, micro + disco(x + 0.55, y + 1.35, t, 0.2, 0.1, OCRE) + interruptor);
+}
+
+function teclado(x, y, z) {
+  const t = z + 0.3;
+  let teclas = '';
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) teclas += caja(x + 0.62 + i * 0.36, y + 0.25 + j * 0.46, t, 0.27, 0.37, 0.15, [AZUL, VERDE, OCRE, ROJO][i]);
+  const pantalla = cara([[x + 0.12, y + 0.8, t], [x + 0.48, y + 0.8, t], [x + 0.48, y + 1.55, t], [x + 0.12, y + 1.55, t]], 'var(--tinta-obra)');
+  return parte(0, caja(x, y + 0.1, z, 2.1, 1.6, 0.3, GRIS) + pantalla) + parte(1, disco(x + 0.3, y + 0.42, t, 0.2, 0.28, MALVA) + teclas);
+}
+
+function radio(x, y, z) {
+  const Y = y + 1.35, T = 'var(--tinta-obra)', Z = z + 1.3;
+  const dial = [[x + 1.15, Y, z + 0.8], [x + 1.88, Y, z + 0.8], [x + 1.88, Y, z + 1.1], [x + 1.15, Y, z + 1.1]];
+  const rejilla = [0.3, 0.46, 0.62, 0.78, 0.94, 1.1].map((h) => linea([x + 0.15, Y, z + h], [x + 0.95, Y, z + h])).join('');
+  const cuerpo = caja(x, y + 0.55, z + 0.1, 2, 0.8, 1.2, VERDE) + rejilla + cara(dial, OCRE, 70) + linea([x + 1.6, Y, z + 0.8], [x + 1.6, Y, z + 1.1]) +
+    disco(x + 1.32, Y, z + 0.45, 0.16, 0.1, T, 'y') + disco(x + 1.72, Y, z + 0.45, 0.16, 0.1, T, 'y');
+  const mandos = linea([x + 0.2, y + 0.65, Z], [x + 1.3, y + 0.65, Z + 1]) + [0.7, 1.05, 1.4].map((a) => caja(x + a, y + 0.85, Z, 0.24, 0.24, 0.1, ROJO)).join('');
+  return parte(0, caja(x + 0.15, y + 0.65, z, 1.7, 0.6, 0.1, T) + cuerpo) + parte(1, mandos);
+}
+
+function archivador(x, y, z) {
+  const lamina = (a, h, c) => cara([[x + a, y + 0.2, z + 0.1], [x + a, y + 1.5, z + 0.1], [x + a, y + 1.5, z + h], [x + a, y + 0.2, z + h]], c, 75);
+  const foto = (a, h, c) => lamina(a, h, 'var(--blanco-obra)') +
+    cara([[x + a, y + 0.32, z + 0.5], [x + a, y + 1.38, z + 0.5], [x + a, y + 1.38, z + h - 0.12], [x + a, y + 0.32, z + h - 0.12]], c, 70);
+  const fondo = caja(x, y + 0.1, z, 0.1, 1.5, 0.9, OCRE) + caja(x, y + 0.1, z, 2, 0.1, 0.9, OCRE);
+  const fotos = foto(0.4, 1.75, CIAN) + lamina(0.7, 1.1, OCRE) + foto(1, 1.55, VERDE) + lamina(1.3, 1.1, OCRE) + foto(1.6, 1.4, ROJO);
+  const frente = caja(x, y + 1.5, z, 2, 0.1, 0.9, OCRE) + caja(x + 1.9, y + 0.1, z, 0.1, 1.5, 0.9, OCRE);
+  return parte(0, fondo) + parte(1, fotos) + parte(0, frente);
 }
 
 // alto: hasta dónde llega el objeto; pasos: separación de su última pieza.
@@ -94,20 +157,25 @@ const OBJETOS = {
   bambu: { dibuja: bambu, alto: 3.1, pasos: 1.4 },
   claqueta: { dibuja: claqueta, alto: 1.7, pasos: 1 },
   atalaya: { dibuja: atalaya, alto: 3.1, pasos: 3 },
-  esfera: { dibuja: esfera, alto: 2.2, pasos: 1 },
+  microfono: { dibuja: microfono, alto: 2.4, pasos: 1 },
+  pegatina: { dibuja: pegatina, alto: 2.3, pasos: 1 },
+  grabadora: { dibuja: grabadora, alto: 2.3, pasos: 1 },
+  teclado: { dibuja: teclado, alto: 0.8, pasos: 1 },
+  radio: { dibuja: radio, alto: 2.1, pasos: 1 },
+  archivador: { dibuja: archivador, alto: 1.9, pasos: 1 },
 };
 export const NOMBRES_OBJETOS = Object.keys(OBJETOS);
 const SEP = 13; // Igual que --sep en global.css
 
-function sabana(x, y, z) {
-  const q = (a, b, c) => [x + a, y + b, z + c];
+// Funda translúcida: protege el proyecto parado y deja ver qué es.
+function funda(x, y, z) {
+  const q = (a, b, c) => [x + a, y + b, z + c], A = 2.6;
   const pliegue = (a, b) => linea(a, b, 'fina');
-  return `<g class="sabana">` +
-    cara([q(0, 1.9, 0), q(0.5, 2, 0.12), q(1, 1.9, 0), q(1.5, 2, 0.1), q(1.9, 1.9, 0), q(1.35, 1.35, 2.1), q(0.45, 1.35, 2.1)]) +
-    cara([q(1.9, 1.9, 0), q(2, 1.4, 0.12), q(1.9, 0.9, 0), q(2, 0.4, 0.1), q(1.9, 0, 0), q(1.35, 0.45, 2.1), q(1.35, 1.35, 2.1)], GRIS, 22) +
-    cara([q(0.45, 0.45, 2.1), q(1.35, 0.45, 2.1), q(1.35, 1.35, 2.1), q(0.45, 1.35, 2.1)]) +
-    pliegue(q(0.5, 2, 0.12), q(0.7, 1.35, 2.1)) + pliegue(q(1, 1.9, 0), q(0.95, 1.5, 1.4)) + pliegue(q(1.5, 2, 0.1), q(1.15, 1.35, 2.1)) +
-    pliegue(q(2, 1.4, 0.12), q(1.35, 1.1, 2.1)) + pliegue(q(1.9, 0.9, 0), q(1.5, 0.9, 1.4)) + pliegue(q(2, 0.4, 0.1), q(1.35, 0.65, 2.1)) + '</g>';
+  return `<g class="funda">` +
+    cara([q(0, 1.9, 0), q(0.5, 2, 0.12), q(1, 1.9, 0), q(1.5, 2, 0.1), q(1.9, 1.9, 0), q(1.4, 1.4, A), q(0.4, 1.4, A)]) +
+    cara([q(1.9, 1.9, 0), q(2, 1.4, 0.12), q(1.9, 0.9, 0), q(2, 0.4, 0.1), q(1.9, 0, 0), q(1.4, 0.4, A), q(1.4, 1.4, A)], GRIS, 22) +
+    cara([q(0.4, 0.4, A), q(1.4, 0.4, A), q(1.4, 1.4, A), q(0.4, 1.4, A)]) +
+    pliegue(q(0.5, 2, 0.12), q(0.6, 1.8, 0.8)) + pliegue(q(1.5, 2, 0.1), q(1.35, 1.8, 0.8)) + pliegue(q(2, 1.4, 0.12), q(1.8, 1.3, 0.8)) + pliegue(q(2, 0.4, 0.1), q(1.8, 0.5, 0.8)) + '</g>';
 }
 
 /** Dibuja un proyecto según su estado, con las convenciones de un plano. */
@@ -119,7 +187,7 @@ function pieza({ objeto, estado }, x, y, z) {
     const eje = `<line x1="${ex}" y1="${ey}" x2="${ex}" y2="${r1(ey - o.alto * U - o.pasos * SEP - 8)}" class="eje"/>`;
     return `<g class="obra despiece">${eje}${s}</g>`;
   }
-  if (estado === 'parado') return `<g class="obra">${s}${sabana(x - 0.1, y - 0.1, z)}<g class="oculta">${s}</g></g>`;
+  if (estado === 'parado') return `<g class="obra">${s}${funda(x - 0.1, y - 0.1, z)}</g>`;
   if (estado === 'en-mente') return `<g class="obra fantasma">${s}</g>`;
   return `<g class="obra">${s}</g>`;
 }
@@ -190,17 +258,25 @@ export function escena(proyectos, zonas) {
 
   // Tablero: en mente
   let tablero = muroX(2.2, 8.4, 2.4, 5.6) + muroX(2.4, 8.2, 2.6, 5.4);
-  const ideas = de('en-mente');
-  [[2.9, 3.3], [4.7, 3.6], [6.4, 3.1]].forEach(([y, z], i) => (tablero += muroX(y, y + 1.3, z, z + 1.5, null, ideas[i] ? '' : 'class="hueco"')));
-  s += zona('en-mente', tablero + cota('en-mente', [0, 8.4, 1.8], [0, 2.2, 1.8], -1));
+  const ideas = de('en-mente').slice(0, 6);
+  const hojas = [4, 2.72].flatMap((z) => [6.45, 4.55, 2.65].map((y) => [y, z]));
+  const hoja = ([y, z], extra) => muroX(y, y + 1.5, z, z + 1.2, null, extra);
+  hojas.slice(ideas.length).forEach((h) => (tablero += hoja(h, 'class="hueco"')));
+  s += zona('en-mente', tablero + cota('en-mente', [0, 8.4, 1.8], [0, 2.2, 1.8], -1, -6, 0.75));
+  // Cada idea, esbozada en su hoja
+  ideas.forEach((p, i) => {
+    const [y, z] = hojas[i], [px, py] = P(0, y + 0.75, z + 0.6);
+    s += `<a href="#proyecto-${p.id}" class="boceto" data-proyecto="${p.id}" aria-label="${p.nombre}"><title>${p.nombre}</title>${hoja(hojas[i])}` +
+      `<g transform="translate(${px} ${r1(py + OBJETOS[p.objeto].alto * 4.2 - 7)}) scale(.28)">${pieza(p, -0.95, -0.95, 0)}</g></a>`;
+  });
 
-  // Estantería: terminados
+  // Estantería: terminados. Se llena desde la derecha para no pisar los rótulos del banco.
   const hechos = de('terminado').slice(0, 3);
   let balda = '';
-  [5.8, 8.6, 11.4].forEach((x, i) => { if (!hechos[i]) balda += muroY(x, x + 1.6, 4.5, 6, null, 'class="hueco"'); });
+  [11.4, 8.6, 5.8].forEach((x, i) => { if (!hechos[i]) balda += muroY(x, x + 1.6, 4.5, 6, null, 'class="hueco"'); });
   balda += caja(5, 0, 4.1, 8.8, 1.1, 0.2);
   s += zona('terminado', balda + cota('terminado', [5, 0, 2.1], [13.8, 0, 2.1], 1, -6, 0.8));
-  hechos.forEach((p, i) => (s += rotulado(p, 5.7 + i * 2.8, -0.4, 4.3)));
+  hechos.forEach((p, i) => (s += rotulado(p, 11.3 - i * 2.8, -0.4, 4.3)));
 
   // Lámpara
   s += '<g class="lampara" data-lampara>' + caja(0.9, 1.2, 0, 1.1, 1.1, 0.15) + caja(1.38, 1.68, 0.15, 0.14, 0.14, 3.6) + caja(0.95, 1.25, 3.6, 1, 1, 0.75, 'var(--pantalla)') + '</g>';
@@ -217,5 +293,5 @@ export function escena(proyectos, zonas) {
 
   s += cara([[5.6, 7.1, 0], [11, 7.1, 0], [11, 10, 0], [5.6, 10, 0]]) + cara([[5.8, 7.3, 0], [10.8, 7.3, 0], [10.8, 9.8, 0], [5.8, 9.8, 0]], AZUL, 16);
   s += panda(6.9, 7.8, 0);
-  return `<svg class="escena lamina" viewBox="-288 -262 676 664" role="group">${s}</svg>`;
+  return `<svg class="escena lamina" viewBox="-288 -262 734 664" role="group">${s}</svg>`;
 }

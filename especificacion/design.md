@@ -30,7 +30,7 @@ La web es una lámina de dibujo técnico: papel, trazo de tinta, cotas y cajetí
 |---|---|
 | Terminado | Montado, con línea continua |
 | En curso | Despiezado; se ensambla al señalarlo |
-| Parado | Bajo una sábana, con el objeto en línea oculta |
+| Parado | Guardado bajo una funda translúcida, que se retira al señalarlo |
 | En mente | Solo el contorno, en línea discontinua |
 
 ## Elementos propios
