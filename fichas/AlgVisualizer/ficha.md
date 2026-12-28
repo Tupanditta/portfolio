@@ -1,7 +1,7 @@
 ---
 nombre: AlgoritmiaStudy
 estado: Parado
-enlace: [por confirmar]
+enlace: https://tupanditta.github.io/AlgoritmiaStudy/
 fecha_inicio: [por confirmar]
 fecha_fin:
 tecnologias: TypeScript, React, Vite, CSS, C, Vitest

@@ -2,10 +2,10 @@
 nombre: AlgoritmiaStudy
 estado: parado
 objeto: platos
+enlace: "https://tupanditta.github.io/AlgoritmiaStudy/"
 tecnologias: [TypeScript, React, Vite, CSS, C, Vitest]
 # Para mostrar por qué está parado, añade motivo_parada: "..." dentro de "es" y de "en".
 # Para mostrar cuándo empezó, añade aquí inicio: "AAAA-MM".
-# Si está publicado con GitHub Pages, añade aquí enlace: "https://...".
 es:
   frase: "Aplicación web para aprender, paso a paso y con dibujos, cómo organizan los datos los programas."
   base: "Para entender cómo un programa guarda y ordena sus datos no basta con leer la teoría: también hay que ver qué ocurre en cada paso y cómo se escribe en código. El proyecto une esas partes en un mismo sitio. Toma como referencia materiales de prácticas de programación."
