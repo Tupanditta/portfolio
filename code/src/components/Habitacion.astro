@@ -1,0 +1,22 @@
+---
+// Página de una habitación: una sala con proyectos o una de las secciones.
+import Aprender from './Aprender.astro';
+import Homelab from './Homelab.astro';
+import Pagina from './Pagina.astro';
+import Sala from './Sala.astro';
+import Trabajo from './Trabajo.astro';
+import { esEstado, type Clave, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+  clave: Clave;
+}
+const { idioma, clave } = Astro.props;
+---
+
+<Pagina idioma={idioma} clave={clave}>
+  {esEstado(clave) && <Sala idioma={idioma} estado={clave} />}
+  {clave === 'homelab' && <Homelab idioma={idioma} />}
+  {clave === 'trabajo' && <Trabajo idioma={idioma} />}
+  {clave === 'aprender' && <Aprender idioma={idioma} />}
+</Pagina>

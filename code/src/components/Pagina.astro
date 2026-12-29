@@ -1,0 +1,49 @@
+---
+// Marco común de todas las páginas: cabecera con el menú, contenido y pie.
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/global.css';
+import { TRAMA } from '../lib/taller.js';
+import { CLAVES, RAIZ, TEXTOS, direccion, type Clave, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+  clave?: Clave;
+}
+const { idioma, clave } = Astro.props;
+const t = TEXTOS[idioma];
+const otro: Idioma = idioma === 'es' ? 'en' : 'es';
+const titulo = clave ? `${t.habitaciones[clave].nombre} · ${t.titulo}` : t.titulo;
+---
+
+<!doctype html>
+<html lang={idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${titulo} · Tupanditta`}</title>
+    <meta name="description" content={t.descripcion} />
+    <link rel="icon" type="image/svg+xml" href={`${RAIZ}favicon.svg`} />
+    <link rel="alternate" hreflang="es" href={new URL(direccion('es', clave), Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(direccion('en', clave), Astro.site)} />
+  </head>
+  <body>
+    <Fragment set:html={TRAMA} />
+    <div class="hoja">
+      <header class:list={['barra', { inicio: !clave }]}>
+        <a class="alias" href={direccion(idioma)}>Tupanditta</a>
+        <nav aria-label={t.menu}>
+          <a class="cuarto-menu" href={direccion(idioma)} aria-current={clave ? undefined : 'page'}>{t.portada}</a>
+          {CLAVES.map((c) => (
+            <a class="cuarto-menu" href={direccion(idioma, c)} aria-current={c === clave ? 'page' : undefined}>{t.habitaciones[c].nombre}</a>
+          ))}
+          <a href={direccion(otro, clave)} hreflang={otro} lang={otro}>{t.otroIdioma}</a>
+        </nav>
+      </header>
+
+      <main><slot /></main>
+
+      <footer class="pie">Ander Lifeng Sola</footer>
+    </div>
+  </body>
+</html>

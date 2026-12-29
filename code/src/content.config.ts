@@ -52,4 +52,13 @@ const homelab = defineCollection({
   schema: z.object({ inicio: mes, actualizado: mes, tecnologias: z.array(texto), es: textosHomelab, en: textosHomelab }),
 });
 
-export const collections = { proyectos, homelab };
+// Conceptos por aprender e ideas que aún no son proyectos.
+const intereses = z.array(z.object({ titulo: texto, texto, practica: texto.optional() }));
+const textosAprender = z.object({ titulo: texto, frase: texto, conceptos: intereses, ideas: intereses });
+
+const aprender = defineCollection({
+  loader: glob({ pattern: 'aprender.md', base: './src/content' }),
+  schema: z.object({ es: textosAprender, en: textosAprender }),
+});
+
+export const collections = { proyectos, homelab, aprender };
