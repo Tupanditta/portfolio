@@ -1,0 +1,40 @@
+---
+import { getEntry } from 'astro:content';
+import { TEXTOS, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = TEXTOS[idioma];
+const { data } = (await getEntry('aprender', 'aprender'))!;
+const a = data[idioma];
+const grupos = [
+  { clase: 'conceptos', titulo: t.conceptos, lista: a.conceptos, practica: t.dondeProbarlo },
+  { clase: 'ideas', titulo: t.ideas, aviso: t.avisoIdeas, lista: a.ideas, practica: t.queAprenderia },
+];
+---
+
+<section class="aprender">
+  <div class="entrada">
+    <div>
+      <h1>{a.titulo}</h1>
+      <p class="frase">{a.frase}</p>
+    </div>
+  </div>
+  {grupos.map((g) => (
+    <div class={`intereses ${g.clase}`}>
+      <h2>{g.titulo}</h2>
+      {g.aviso && <p>{g.aviso}</p>}
+      <ul>
+        {g.lista.map((i) => (
+          <li>
+            <h3>{i.titulo}</h3>
+            <p>{i.texto}</p>
+            {i.practica && <p><strong>{g.practica}:</strong> {i.practica}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>

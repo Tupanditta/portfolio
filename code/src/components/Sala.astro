@@ -1,0 +1,82 @@
+---
+import { sala } from '../lib/casa.js';
+import { cargarProyectos } from '../lib/proyectos';
+import { objeto } from '../lib/taller.js';
+import { TEXTOS, mes, type Estado, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+  estado: Estado;
+}
+const { idioma, estado } = Astro.props;
+const t = TEXTOS[idioma];
+const { nombre, frase } = t.habitaciones[estado];
+const proyectos = (await cargarProyectos(idioma)).filter((p) => p.estado === estado);
+---
+
+<section class="portada">
+  <div class="plano" set:html={sala(estado, proyectos, nombre)} />
+  <div class="cajetin">
+    <div class="titulo"><h1>{nombre}</h1></div>
+    <p>{frase}</p>
+    <p class="cuenta">{proyectos.length ? `${proyectos.length} ${proyectos.length === 1 ? t.proyecto : t.proyectos}` : t.vacia}</p>
+  </div>
+</section>
+
+<ul class="lista">
+  {proyectos.map((p) => (
+    <li id={`proyecto-${p.id}`}>
+      <article class="ficha">
+        <Fragment set:html={objeto(p)} />
+        <div class="resumen">
+          <h2>{p.nombre}</h2>
+          <p>{p.texto.frase}</p>
+          {p.enlace && <a class="ir" href={p.enlace}>{t.visitar}</a>}
+        </div>
+        <dl class="datos">
+          <div><dt>{t.estado}</dt><dd>{t.estados[p.estado]}</dd></div>
+          {p.inicio && <div><dt>{t.inicio}</dt><dd>{mes(idioma, p.inicio)}</dd></div>}
+          {p.fin && <div><dt>{t.fin}</dt><dd>{mes(idioma, p.fin)}</dd></div>}
+          {p.tecnologias.length > 0 && <div><dt>{t.tecnologias}</dt><dd>{p.tecnologias.join(', ')}</dd></div>}
+        </dl>
+        <details>
+          <summary><span class="abrir">{t.abrir}</span><span class="ocultar">{t.ocultar}</span><span class="solo-lector">{p.nombre}</span></summary>
+          <div class="detalle">
+            <div>
+              <h3>{t.base}</h3>
+              <p>{p.texto.base}</p>
+              <h3>{t.idea}</h3>
+              <p>{p.texto.idea}</p>
+            </div>
+            <div>
+              <h3>{t.destacados}</h3>
+              <ul>{p.texto.destacados.map((d) => <li>{d}</li>)}</ul>
+              {p.texto.motivo_parada && <><h3>{t.motivo}</h3><p>{p.texto.motivo_parada}</p></>}
+              {p.texto.hecho && <><h3>{t.hecho}</h3><p>{p.texto.hecho}</p></>}
+              {p.texto.falta && <><h3>{t.falta}</h3><p>{p.texto.falta}</p></>}
+            </div>
+          </div>
+        </details>
+      </article>
+    </li>
+  ))}
+</ul>
+
+<script>
+  // Un proyecto pulsado en la sala, o enlazado directamente, se abre en la lista
+  const abrir = (id: string) => {
+    const detalle = document.getElementById(id)?.querySelector('details');
+    if (detalle) detalle.open = true;
+  };
+  document.querySelectorAll<SVGElement>('[data-proyecto]').forEach((a) => a.addEventListener('click', () => abrir(`proyecto-${a.dataset.proyecto}`)));
+  if (location.hash.startsWith('#proyecto-')) abrir(location.hash.slice(1));
+
+  // Sin ratón, cada ficha se anima al llegar al centro de la pantalla
+  if (matchMedia('(hover: none)').matches) {
+    const vigia = new IntersectionObserver(
+      (es) => es.forEach((e) => e.target.classList.toggle('activa', e.isIntersecting)),
+      { rootMargin: '-40% 0px -40% 0px' },
+    );
+    document.querySelectorAll('.ficha').forEach((f) => vigia.observe(f));
+  }
+</script>

@@ -1,0 +1,39 @@
+---
+import { TEXTOS, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+}
+const t = TEXTOS[Astro.props.idioma];
+---
+
+<section class="trabajo">
+  <div class="lema">
+    <h1>{t.lema}</h1>
+    <div>{t.parrafos.map((p) => <p>{p}</p>)}</div>
+  </div>
+  <div class="proceso">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H50V50H75V0" /></svg>
+    <ol>
+      {t.pasos.map((p, i) => (
+        <li class:list={{ ia: i === 2 }}>
+          <span class="quien">{p.quien}</span>
+          <h2>{p.titulo}</h2>
+          <p>{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <h2 class="subtitulo">{t.estructura}</h2>
+  <div class="estructura">
+    <div class="carpeta">
+      <h3>especificacion/</h3>
+      <p>{t.especificacion}</p>
+      <dl>{t.documentos.map((d) => <div><dt>{d.titulo}</dt><dd>{d.texto}</dd></div>)}</dl>
+    </div>
+    <div class="carpeta codigo">
+      <h3>code/</h3>
+      <p>{t.codigo}</p>
+    </div>
+  </div>
+</section>

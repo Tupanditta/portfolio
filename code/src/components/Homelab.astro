@@ -1,0 +1,41 @@
+---
+import { getEntry } from 'astro:content';
+import { objeto } from '../lib/taller.js';
+import { TEXTOS, mes, type Idioma } from '../lib/textos';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = TEXTOS[idioma];
+const { data: homelab } = (await getEntry('homelab', 'homelab'))!;
+const h = homelab[idioma];
+---
+
+<section class="homelab">
+  <div class="entrada">
+    <div>
+      <h1>{h.titulo}</h1>
+      <p class="frase">{h.frase}</p>
+      {h.intro.map((p) => <p>{p}</p>)}
+    </div>
+    <Fragment set:html={objeto({ objeto: 'portatil', estado: 'terminado' })} />
+  </div>
+  <div class="avance">
+    {(['funciona', 'ahora', 'despues'] as const).map((fase) => (
+      <div class={fase}>
+        <h2>{t[fase]}</h2>
+        <ul>{h[fase].map((a) => <li><strong>{a.titulo}</strong>{a.texto && <span>{a.texto}</span>}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="aprendizaje">
+    <h2>{t.aprendo}</h2>
+    <dl class="temas">{h.aprendo.map((a) => <div><dt>{a.titulo}</dt><dd>{a.texto}</dd></div>)}</dl>
+  </div>
+  <dl class="registro">
+    <div><dt>{t.inicio}</dt><dd>{mes(idioma, homelab.inicio)}</dd></div>
+    <div><dt>{t.actualizado}</dt><dd>{mes(idioma, homelab.actualizado)}</dd></div>
+    <div><dt>{t.tecnologias}</dt><dd>{homelab.tecnologias.join(', ')}</dd></div>
+  </dl>
+</section>

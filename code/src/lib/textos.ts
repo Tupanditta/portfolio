@@ -1,3 +1,12 @@
+export const ESTADOS = ['terminado', 'en-curso', 'parado', 'en-mente'] as const;
+export type Estado = (typeof ESTADOS)[number];
+
+// Las habitaciones de la casa, en el orden del menú. Cada una es una página.
+export const CLAVES = [...ESTADOS, 'homelab', 'trabajo', 'aprender'] as const;
+export type Clave = (typeof CLAVES)[number];
+
+export const esEstado = (clave: Clave): clave is Estado => (ESTADOS as readonly string[]).includes(clave);
+
 export const TEXTOS = {
   es: {
     titulo: 'Mi Portfolio',
@@ -7,13 +16,25 @@ export const TEXTOS = {
     alias: 'Alias',
     estudios: 'Estudios',
     curso: 'Ingeniería Informática, segundo curso',
-    ver: 'Ver los proyectos',
+    pista: 'Entra en una habitación de la casa para ver lo que hay dentro.',
+    casa: 'La casa y sus habitaciones',
+    portada: 'Inicio',
+    menu: 'Habitaciones',
+    ver: 'Ver proyectos terminados',
     github: 'Ver mi GitHub',
     otroIdioma: 'English',
-    proyectos: 'Proyectos',
-    filtrar: 'Filtrar por estado',
-    todos: 'Todos',
-    zona: 'Ver proyectos con estado:',
+    habitaciones: {
+      terminado: { ruta: 'terminados', nombre: 'Terminados', frase: 'Los proyectos que ya he acabado.' },
+      'en-curso': { ruta: 'en-curso', nombre: 'En curso', frase: 'En lo que estoy trabajando ahora.' },
+      parado: { ruta: 'parados', nombre: 'Parados', frase: 'Los proyectos que he dejado en pausa.' },
+      'en-mente': { ruta: 'en-mente', nombre: 'En mente', frase: 'Los proyectos que he pensado y aún no he empezado a construir.' },
+      homelab: { ruta: 'homelab', nombre: 'Homelab' },
+      trabajo: { ruta: 'como-trabajo', nombre: 'Cómo trabajo' },
+      aprender: { ruta: 'quiero-aprender', nombre: 'Quiero aprender' },
+    },
+    proyecto: 'proyecto',
+    proyectos: 'proyectos',
+    vacia: 'Ahora mismo no hay ningún proyecto en esta habitación.',
     estados: { terminado: 'Terminado', 'en-curso': 'En curso', parado: 'Parado', 'en-mente': 'En mente' },
     estado: 'Estado',
     inicio: 'Inicio',
@@ -28,13 +49,16 @@ export const TEXTOS = {
     motivo: 'Por qué está parado',
     tecnologias: 'Tecnologías',
     visitar: 'Ver proyecto',
-    homelab: 'Homelab',
     funciona: 'Funciona',
     ahora: 'Ahora',
     despues: 'Después',
     aprendo: 'Qué estoy aprendiendo',
     actualizado: 'Actualizado',
-    trabajo: 'Cómo trabajo',
+    conceptos: 'Quiero aprender',
+    ideas: 'Proyectos que me gustaría hacer',
+    avisoIdeas: 'Por ahora solo son ideas: no hay nada construido.',
+    dondeProbarlo: 'Dónde lo probaría',
+    queAprenderia: 'Qué aprendería',
     lema: 'Yo dirijo, la IA implementa',
     parrafos: [
       'No quiero la mejor aplicación: quiero la mejor aplicación de lo que yo he descrito. La IA me ayuda a pulir mi idea e implementa lo que yo quiero, sin inventarse nada.',
@@ -68,13 +92,25 @@ export const TEXTOS = {
     alias: 'Alias',
     estudios: 'Studies',
     curso: 'Computer Engineering, second year',
-    ver: 'See the projects',
+    pista: 'Step into a room of the house to see what is inside.',
+    casa: 'The house and its rooms',
+    portada: 'Home',
+    menu: 'Rooms',
+    ver: 'See finished projects',
     github: 'See my GitHub',
     otroIdioma: 'Español',
-    proyectos: 'Projects',
-    filtrar: 'Filter by status',
-    todos: 'All',
-    zona: 'See projects with status:',
+    habitaciones: {
+      terminado: { ruta: 'finished', nombre: 'Finished', frase: 'The projects I have completed.' },
+      'en-curso': { ruta: 'in-progress', nombre: 'In progress', frase: 'What I am working on now.' },
+      parado: { ruta: 'on-hold', nombre: 'On hold', frase: 'The projects I have paused.' },
+      'en-mente': { ruta: 'planned', nombre: 'Planned', frase: 'The projects I have thought through but not started building yet.' },
+      homelab: { ruta: 'homelab', nombre: 'Homelab' },
+      trabajo: { ruta: 'how-i-work', nombre: 'How I work' },
+      aprender: { ruta: 'want-to-learn', nombre: 'Want to learn' },
+    },
+    proyecto: 'project',
+    proyectos: 'projects',
+    vacia: 'There are no projects in this room right now.',
     estados: { terminado: 'Finished', 'en-curso': 'In progress', parado: 'On hold', 'en-mente': 'Planned' },
     estado: 'Status',
     inicio: 'Started',
@@ -89,13 +125,16 @@ export const TEXTOS = {
     motivo: 'Why it is on hold',
     tecnologias: 'Technologies',
     visitar: 'Open project',
-    homelab: 'Homelab',
     funciona: 'Working',
     ahora: 'Now',
     despues: 'Next',
     aprendo: 'What I am learning',
     actualizado: 'Updated',
-    trabajo: 'How I work',
+    conceptos: 'I want to learn',
+    ideas: 'Projects I would like to build',
+    avisoIdeas: 'For now they are only ideas: nothing has been built.',
+    dondeProbarlo: 'Where I would try it',
+    queAprenderia: 'What I would learn',
     lema: 'I direct, AI implements',
     parrafos: [
       'I do not want the best app: I want the best version of the app I have described. AI helps me refine my idea and implements what I want, without making anything up.',
@@ -124,3 +163,12 @@ export const TEXTOS = {
 } as const;
 
 export type Idioma = keyof typeof TEXTOS;
+
+export const RAIZ = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+/** Dirección de una habitación o, sin clave, de la portada. */
+export const direccion = (idioma: Idioma, clave?: Clave) =>
+  `${RAIZ}${idioma === 'en' ? 'en/' : ''}${clave ? `${TEXTOS[idioma].habitaciones[clave].ruta}/` : ''}`;
+
+export const mes = (idioma: Idioma, m: string) =>
+  new Intl.DateTimeFormat(idioma, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-01T00:00:00Z`));

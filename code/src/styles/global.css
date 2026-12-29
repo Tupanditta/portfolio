@@ -19,10 +19,9 @@
 html { scroll-behavior: smooth; scrollbar-color: var(--suave) var(--hoja); }
 body { margin: 0; background: var(--hoja); color: var(--tinta); font: 1.0625rem/1.6 var(--texto); }
 ::selection { background: var(--accion); color: var(--sobre-accion); }
-h1, h2, h3, h4, p, dl, dd { margin: 0; }
+h1, h2, h3, p, dl, dd { margin: 0; }
 h1, h2, h3 { line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 a { color: inherit; text-underline-offset: .22em; }
-button { font: inherit; color: inherit; cursor: pointer; }
 dt { font-size: .875rem; line-height: 1.3; color: var(--suave); }
 dd { font-weight: 700; line-height: 1.4; }
 :focus-visible { outline: 3px solid var(--accion); outline-offset: 3px; }
@@ -31,15 +30,19 @@ dd { font-weight: 700; line-height: 1.4; }
 .hoja { max-width: 90rem; margin: 1rem auto; border: 2px solid var(--tinta); width: calc(100% - 2rem); }
 .barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: .4rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid var(--linea); }
 .alias { padding-block: .5rem; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-.barra nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
-.barra nav > * { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; text-decoration: none; }
-.barra nav > :hover { text-decoration: underline; }
+.barra nav { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.barra nav > a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.barra nav > a:hover { text-decoration: underline; }
+.barra nav > [aria-current] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
 
 .portada { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; }
 .plano { padding: 1rem 0 1.2rem clamp(1rem, 3vw, 2.5rem); }
 .escena { display: block; width: 100%; height: min(46rem, 100vh - 7.5rem); min-height: 34rem; }
+.habitaciones { display: none; }
 .cajetin { align-self: end; border: 2px solid var(--tinta); border-width: 2px 0 0 2px; }
 .cajetin > * { padding: 1rem 1.4rem; }
+.cajetin > p + p { padding-top: 0; }
+.cuenta { font-weight: 700; }
 .titulo { display: flex; align-items: center; gap: 1rem; }
 .titulo h1 { font-size: clamp(2.4rem, 3.4vw, 2.9rem); }
 .sello { flex: none; width: 3.6rem; }
@@ -60,45 +63,39 @@ dd { font-weight: 700; line-height: 1.4; }
 
 /* Dibujo: trazo de tinta, papel opaco y aguada solo en los proyectos. */
 .lamina { overflow: visible; stroke: var(--tinta); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
-.lamina :is(polygon, line, path, circle, ellipse) { vector-effect: non-scaling-stroke; }
+.lamina :is(polygon, polyline, line, path, circle, ellipse) { vector-effect: non-scaling-stroke; }
 .lamina .obra { stroke-width: 1.5; }
 .lamina text { fill: var(--tinta); stroke: none; font: 700 17px var(--texto); }
 .fina { opacity: .3; }
 .gruesa { stroke-width: 3; }
 .funda polygon { fill-opacity: .5; }
-.rayado { fill: url(#rayado); stroke: none; }
+.lamina .rayado { fill: url(#rayado); stroke: none; }
 .hueco { stroke-dasharray: 5 4; opacity: .6; }
 .eje { stroke-width: 1; stroke-dasharray: 9 3 2 3; }
 .astro { fill: var(--astro); }
-.punta, .llamada circle { fill: var(--tinta); stroke: none; }
-.cota text { font-size: 15px; }
+.llamada circle { fill: var(--tinta); stroke: none; }
 .llamada path { fill: none; }
 .fantasma [style]:not([style*='fill:none']) { fill: var(--hoja) !important; }
 .fantasma * { stroke-dasharray: 5 4; }
 .fantasma .rayado { fill: none !important; stroke: none; }
-.boceto .fantasma * { stroke-width: .8; stroke-dasharray: 2 1; }
 .boceto:is(:hover, :focus-visible) > polygon { fill: color-mix(in oklab, var(--accion) 18%, var(--hoja)) !important; }
-.zona, .rotulado, .boceto { cursor: pointer; }
-:is(.zona, .rotulado):is(:hover, :focus-visible) text { fill: var(--accion); text-decoration: underline; }
-.zona, .rotulado, .boceto { outline-offset: 2px; }
+.rotulado, .boceto, .cuarto { cursor: pointer; outline-offset: 2px; }
+.rotulado:is(:hover, :focus-visible) text { fill: var(--accion); text-decoration: underline; }
 
-.proyectos { border-top: 2px solid var(--tinta); }
-.cabecera { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem 2rem; padding: 4.5rem clamp(1rem, 3vw, 2.5rem) 1.8rem; }
-.cabecera h2, .lema h2, .entrada h2 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
-.filtros { display: flex; flex-wrap: wrap; border: 1px solid var(--tinta); }
-.filtros button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; background: none; }
-.filtros button + button { border-left: 1px solid var(--tinta); }
-.filtros button:hover { background: color-mix(in oklab, var(--accion) 14%, var(--hoja)); }
-.filtros button[aria-pressed='true'] { background: var(--tinta); color: var(--hoja); }
-.filtros span { margin-left: .5rem; font-variant-numeric: tabular-nums; }
+/* Casa: los proyectos son pequeños y llevan un trazo más fino. */
+.lamina .cuarto text { font-size: 15px; }
+.cuarto .obra, .cuarto .gruesa { stroke-width: .8; }
+.cuarto .fantasma * { stroke-width: .6; stroke-dasharray: 2 1; }
+.cuarto:is(:hover, :focus-visible) .piso { fill: color-mix(in oklab, var(--accion) 18%, var(--hoja)) !important; }
+.cuarto:is(:hover, :focus-visible) text { fill: var(--accion); text-decoration: underline; }
 
-.lista { margin: 0; padding: 0; list-style: none; }
-.lista > li { border-top: 1px solid var(--tinta); scroll-margin-top: 1rem; }
-.lista > [hidden] { display: none; }
+.lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--tinta); }
+.lista > li { scroll-margin-top: 1rem; }
+.lista > li + li { border-top: 1px solid var(--tinta); }
 .ficha { display: grid; grid-template-columns: 17rem minmax(0, 1fr) 17rem; }
 .ficha > .lamina { width: 100%; height: 17rem; padding: 1rem; }
 .resumen { align-self: center; padding: 1.6rem 2.5rem 1.6rem 1.5rem; }
-.resumen h3 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.resumen h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
 .resumen p { margin-top: .8rem; max-width: 46ch; font-size: 1.1875rem; line-height: 1.5; }
 .resumen .ir { margin-top: 1.2rem; }
 .datos { display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--linea); }
@@ -113,15 +110,15 @@ summary:hover { text-decoration: underline; }
 .solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 details:not([open]) .ocultar, [open] .abrir { display: none; }
 .detalle { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; padding: .6rem 2.5rem 2.8rem calc(17rem + 1.5rem); }
-.detalle h4 { margin: 1.5rem 0 .3rem; font-size: 1.125rem; }
-.detalle > div > h4:first-child { margin-top: .6rem; }
+.detalle h3 { margin: 1.5rem 0 .3rem; font-size: 1.125rem; }
+.detalle > div > h3:first-child { margin-top: .6rem; }
 .detalle p, .detalle li { max-width: 65ch; }
 .detalle ul { margin: 0; padding-left: 1.1rem; }
 .detalle li + li { margin-top: .3rem; }
 
 /* Homelab: lo hecho y lo de ahora en línea continua; lo que viene, en discontinua, como en el taller. */
-.homelab { border-top: 2px solid var(--tinta); }
-.entrada { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; gap: 2rem 4rem; align-items: center; padding: 4.5rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+.entrada { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; gap: 2rem 4rem; align-items: center; padding: 3.5rem clamp(1rem, 3vw, 2.5rem) 3rem; }
+.entrada h1, .lema h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
 .entrada p { max-width: 65ch; margin-top: 1rem; }
 .entrada .frase { max-width: 34ch; font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
 .entrada .lamina { width: 100%; height: 21rem; }
@@ -129,7 +126,7 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 .avance > div { padding: 1.3rem 1.5rem 1.6rem; border: 2px solid var(--tinta); }
 .avance .ahora { background: var(--tinta); color: var(--hoja); }
 .avance .despues { border-style: dashed; }
-.homelab h3 { font-size: 1.6rem; }
+.homelab h2 { font-size: 1.6rem; }
 .avance ul { display: grid; gap: 1rem 2rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
 .avance .funciona ul { grid-template-columns: 1fr 1fr; }
 .avance .despues ul { gap: .6rem; }
@@ -144,7 +141,20 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 .registro { display: flex; flex-wrap: wrap; border-top: 1px solid var(--tinta); padding: 0 clamp(1rem, 3vw, 2.5rem); }
 .registro div { padding: .9rem 2.5rem 1rem 0; }
 
-.trabajo { padding: 5.5rem clamp(1rem, 3vw, 2.5rem) 5rem; background: var(--campo); color: var(--sobre-campo); scroll-margin-top: 0; }
+/* Quiero aprender: las ideas, en línea discontinua, porque aún no hay nada hecho. */
+.aprender { padding-bottom: 4rem; }
+.aprender .entrada { grid-template-columns: minmax(0, 1fr); }
+.intereses { padding: 0 clamp(1rem, 3vw, 2.5rem); }
+.intereses + .intereses { margin-top: 3.5rem; }
+.intereses h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.intereses > p { margin-top: .5rem; }
+.intereses ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.intereses li { padding: 1.3rem 1.5rem 1.6rem; border: 2px solid var(--tinta); }
+.ideas li { border-style: dashed; }
+.intereses h3 { font-size: 1.375rem; line-height: 1.2; }
+.intereses li p { margin-top: .7rem; line-height: 1.5; }
+
+.trabajo { padding: 4rem clamp(1rem, 3vw, 2.5rem) 5rem; background: var(--campo); color: var(--sobre-campo); }
 .lema { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; align-items: start; }
 .lema p { max-width: 58ch; font-size: 1.1875rem; }
 .lema p + p { margin-top: 1rem; }
@@ -157,13 +167,13 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 .proceso .ia { grid-area: 2 / 3; padding-left: 1.4rem; }
 .proceso .ia::before { background: var(--campo); }
 .proceso li:nth-child(4) { grid-column: 4; padding-left: 1.4rem; }
-.proceso h3 { margin-top: .15rem; font-size: 1.6rem; }
+.proceso h2 { margin-top: .15rem; font-size: 1.6rem; }
 .proceso p { margin-top: .4rem; max-width: 26ch; }
 
 .subtitulo { margin-top: 4rem; font-size: clamp(1.6rem, 3vw, 2.2rem); }
 .estructura { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 5rem; align-items: center; margin-top: 1.6rem; }
 .carpeta { border: 2px solid; }
-.carpeta h4 { padding: 1.1rem 1.4rem 0; font-size: 1.375rem; line-height: 1.2; }
+.carpeta h3 { padding: 1.1rem 1.4rem 0; font-size: 1.375rem; line-height: 1.2; }
 .carpeta > p { padding: .2rem 1.4rem 1.1rem; }
 .carpeta dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; padding-top: 1px; background: color-mix(in oklab, currentColor 45%, var(--campo)); }
 .carpeta dl div { padding: 1rem 1.4rem 1.2rem; background: var(--campo); }
@@ -175,7 +185,7 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 .codigo::before { right: 100%; width: 5rem; border-top: 2px solid; }
 .codigo::after { right: calc(100% + .55rem); width: .7rem; height: .7rem; border: solid; border-width: 2px 2px 0 0; transform: translateY(calc(-50% + 1px)) rotate(45deg); }
 
-.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.3rem clamp(1rem, 3vw, 2.5rem); }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.3rem clamp(1rem, 3vw, 2.5rem); border-top: 1px solid var(--tinta); }
 
 /* Movimiento: el despiece se separa al entrar y se ensambla al señalarlo. Solo el panda se mueve siempre. */
 .despiece { --sep: 13px; }
@@ -183,10 +193,10 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 .parte, .eje, .funda, .golpe { transition: transform .6s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
 .escena .despiece .parte { animation: separar 1.3s cubic-bezier(.16, 1, .3, 1) .35s backwards; }
 .golpe { transform: rotate(-17deg); }
-:is(.rotulado:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .despiece { --sep: 0px; }
-:is(.rotulado:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .eje { opacity: 0; }
-:is(.rotulado:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .golpe { transform: none; }
-:is(.rotulado:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .funda { transform: translateY(-40px); opacity: 0; }
+:is(.rotulado:is(:hover, :focus-visible), .cuarto:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .despiece { --sep: 0px; }
+:is(.rotulado:is(:hover, :focus-visible), .cuarto:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .eje { opacity: 0; }
+:is(.rotulado:is(:hover, :focus-visible), .cuarto:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .golpe { transform: none; }
+:is(.rotulado:is(:hover, :focus-visible), .cuarto:is(:hover, :focus-visible), .ficha:is(:hover, .activa)) .funda { transform: translateY(-40px); opacity: 0; }
 .respira { transform-box: fill-box; transform-origin: 50% 100%; animation: respirar 4s ease-in-out infinite; }
 @keyframes separar { from { transform: none; } }
 @keyframes respirar { 50% { transform: scaleY(1.05); } }
@@ -212,26 +222,26 @@ details:not([open]) .ocultar, [open] .abrir { display: none; }
 }
 @media (max-width: 44rem) {
   .hoja { width: calc(100% - 1rem); margin-block: .5rem; }
-  .barra nav { gap: 0 .85rem; font-size: .9375rem; }
-  /* Los rótulos del dibujo serían ilegibles: la lista y los filtros dan los mismos nombres y estados. */
-  .llamada, .cota { display: none; }
+  .barra nav { gap: 0 .95rem; font-size: .9375rem; }
+  /* Los rótulos del dibujo serían ilegibles: la lista de debajo da los mismos nombres. */
+  .llamada, .cuarto text { display: none; }
+  .inicio .cuarto-menu { display: none; }
+  .habitaciones { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .habitaciones a { display: flex; align-items: center; height: 100%; min-height: 2.9rem; padding: .4rem .8rem; border: 1px solid var(--tinta); font-weight: 700; line-height: 1.2; text-decoration: none; }
   .cajetin > *, .cajetin dl div { padding-inline: 1rem; }
-  .cabecera { padding-top: 3rem; }
-  .filtros { width: 100%; }
-  .filtros button { flex: auto; padding: 0 .7rem; }
   .ficha { grid-template-columns: minmax(0, 1fr); }
   .ficha > .lamina { height: 14rem; padding: 1.2rem 1rem 0; }
   .resumen { padding: 1rem 1rem 1.4rem; }
   .datos div { padding: .6rem 1rem; }
   summary { padding-inline: 1rem; }
-  .detalle, .lema, .entrada, .avance, .avance .funciona ul { grid-template-columns: minmax(0, 1fr); }
-  .entrada { padding-top: 3rem; }
-  .avance > div { padding-inline: 1rem; }
+  .detalle, .lema, .entrada, .avance, .avance .funciona ul, .intereses ul { grid-template-columns: minmax(0, 1fr); }
+  .entrada { padding-top: 2.5rem; }
+  .avance > div, .intereses li { padding-inline: 1rem; }
   .temas { grid-template-columns: minmax(0, 1fr); }
   .detalle { padding: 0 1rem 2rem; }
-  .trabajo { padding-block: 3.5rem; }
+  .trabajo { padding-block: 3rem; }
   .carpeta dl { grid-template-columns: minmax(0, 1fr); }
-  .carpeta h4, .carpeta > p, .carpeta dl div { padding-inline: 1rem; }
+  .carpeta h3, .carpeta > p, .carpeta dl div { padding-inline: 1rem; }
   .proceso { margin-top: 2.8rem; padding-left: .5rem; }
   .proceso svg { display: none; }
   .proceso ol { display: block; border-left: 2px solid; }

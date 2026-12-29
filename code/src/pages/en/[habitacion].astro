@@ -1,0 +1,9 @@
+---
+import Habitacion from '../../components/Habitacion.astro';
+import { CLAVES, TEXTOS } from '../../lib/textos';
+
+export const getStaticPaths = () =>
+  CLAVES.map((clave) => ({ params: { habitacion: TEXTOS.en.habitaciones[clave].ruta }, props: { clave } }));
+---
+
+<Habitacion idioma="en" clave={Astro.props.clave} />
